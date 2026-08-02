@@ -2,8 +2,6 @@
 
 A static-first portfolio for Muhammad Khalili Kamal, a systems-focused full-stack and cloud engineer in Cyberjaya. The site presents selected experience as operational problems, engineering decisions, system boundaries, and verified evidence.
 
-The initial build is private and must not be published until the content and design have been approved.
-
 ## Local development
 
 Requirements: Node.js 22.13 or newer and npm.
@@ -20,10 +18,12 @@ Open the local address printed by the development server.
 ```bash
 npm run lint
 npm test
+npm run test:e2e
 npm run build:pages
 ```
 
 - `npm test` builds the worker-compatible version and checks critical portfolio content, links, metadata, and deployment assets.
+- `npm run test:e2e` runs the Playwright smoke suite in desktop and mobile Chromium.
 - `npm run build:pages` creates the static GitHub Pages export in `out/`.
 
 ## Content editing
@@ -57,4 +57,4 @@ After approval:
 - Confirm email and LinkedIn as the preferred calls to action.
 - Review the generated social preview in `public/og.png`.
 
-No public deployment has been performed by this repository setup.
+The approved production version is published through GitHub Pages.

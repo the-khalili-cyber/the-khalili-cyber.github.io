@@ -31,12 +31,16 @@ test("server-renders the complete portfolio", async () => {
   const html = await response.text();
   assert.match(html, /Muhammad Khalili Kamal/);
   assert.match(html, /I turn operational complexity into systems people can trust\./);
+  assert.match(html, /Ways I can help\./);
+  assert.match(html, /Stabilize an operational system that has become hard to trust\./);
+  assert.match(html, /Lead secure platform delivery from discovery to production\./);
+  assert.match(html, /Make integrations and migrations safe enough to operate\./);
   assert.match(html, /Selected system stories/i);
   assert.match(html, /Internal operations, made legible/);
   assert.match(html, /Sensitive client data, under explicit control/);
   assert.match(html, /Payment integrations that survive the handoffs/);
   assert.match(html, /AI attached to a real commerce workflow/);
-  assert.match(html, /mailto:khaliliasyraf@gmail\.com/);
+  assert.match(html, /mailto:the\.khalili\.kamal@gmail\.com/);
   assert.match(html, /application\/ld\+json/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
 });

@@ -18,7 +18,7 @@ export const profile = {
   headline: "I turn operational complexity into systems people can trust.",
   introduction:
     "Senior full-stack and cloud engineer building secure workflows, integrations, and AI-enabled internal platforms.",
-  email: "khaliliasyraf@gmail.com",
+  email: "the.khalili.kamal@gmail.com",
   linkedin:
     "https://linkedin.com/in/muhammad-khalili-kamal-81ab78177",
 } as const;
@@ -53,6 +53,48 @@ export const operatingThesis = [
     reference: "03",
     title: "Leave a system people can run",
     body: "Testing, deployment discipline, documentation, rollback, and useful operational context make the result supportable after launch.",
+  },
+] as const;
+
+export const waysToHelp = [
+  {
+    reference: "ENGAGEMENT / 01",
+    title: "Stabilize an operational system that has become hard to trust.",
+    when:
+      "Critical work depends on manual handoffs, fragmented tools, unclear ownership, or production fixes that keep returning.",
+    contribution: [
+      "Map the real workflow, source of truth, permissions, and failure paths",
+      "Separate urgent stabilization from structural modernization",
+      "Build a staged delivery plan with testing, recovery, and rollback in view",
+    ],
+    result:
+      "A decision-ready recovery path and a system that becomes easier to explain, operate, and improve.",
+  },
+  {
+    reference: "ENGAGEMENT / 02",
+    title: "Lead secure platform delivery from discovery to production.",
+    when:
+      "An internal platform or client-facing workflow needs senior ownership across backend, frontend, data, cloud, and release boundaries.",
+    contribution: [
+      "Turn operational requirements into explicit system boundaries",
+      "Connect RBAC, validation, audit history, notifications, and user flow",
+      "Stay hands-on through architecture, implementation, testing, and release",
+    ],
+    result:
+      "A production system designed as one supportable operating model rather than a collection of disconnected features.",
+  },
+  {
+    reference: "ENGAGEMENT / 03",
+    title: "Make integrations and migrations safe enough to operate.",
+    when:
+      "Payments, identity, APIs, or data movement must cross organizational and technical boundaries without losing control of state.",
+    contribution: [
+      "Define contracts, ownership, validation, and reconciliation rules",
+      "Design for asynchronous updates, retries, cutover, and rollback",
+      "Create the operational evidence needed to troubleshoot after launch",
+    ],
+    result:
+      "A dependable integration path with clearer state, safer change, and fewer surprises handed to the people running it.",
   },
 ] as const;
 
@@ -247,7 +289,7 @@ export const principles = [
 
 export const reliabilityEvidence = [
   "Caching and query optimization",
-  "PEST/PHPUnit and Pytest practices",
+  "PEST/PHPUnit, Vitest, Pytest & Playwright practices",
   "Swagger API documentation",
   "Code review and security awareness",
   "CI/CD command automation and deployment checklists",

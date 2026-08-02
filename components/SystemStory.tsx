@@ -1,4 +1,8 @@
+import type { CSSProperties } from "react";
 import type { SystemStory as SystemStoryData } from "../content/portfolio";
+
+const revealDelay = (milliseconds: number) =>
+  ({ "--reveal-delay": `${milliseconds}ms` }) as CSSProperties;
 
 export function SystemStory({
   story,
@@ -9,7 +13,7 @@ export function SystemStory({
 }) {
   return (
     <article className="system-story" id={story.id}>
-      <header className="story-header">
+      <header className="story-header" data-reveal="rise">
         <div>
           <span className="reference">{story.reference}</span>
           <span className="confidentiality">SELECTED EXPERIENCE / GENERALIZED</span>
@@ -22,7 +26,7 @@ export function SystemStory({
       </header>
 
       <div className="story-body">
-        <section>
+        <section data-reveal="rise" style={revealDelay(0)}>
           <h4>Constraints</h4>
           <ul>
             {story.constraints.map((item) => (
@@ -30,7 +34,7 @@ export function SystemStory({
             ))}
           </ul>
         </section>
-        <section>
+        <section data-reveal="rise" style={revealDelay(70)}>
           <h4>Engineering decisions</h4>
           <ul>
             {story.decisions.map((item) => (
@@ -38,7 +42,7 @@ export function SystemStory({
             ))}
           </ul>
         </section>
-        <section>
+        <section data-reveal="rise" style={revealDelay(140)}>
           <h4>System produced</h4>
           <ul>
             {story.system.map((item) => (
@@ -48,7 +52,11 @@ export function SystemStory({
         </section>
       </div>
 
-      <footer className="story-footer">
+      <footer
+        className="story-footer"
+        data-reveal="from-left"
+        style={revealDelay(90)}
+      >
         <div>
           <span className="reference">OUTCOME / EVIDENCE</span>
           <p>{story.evidence}</p>
