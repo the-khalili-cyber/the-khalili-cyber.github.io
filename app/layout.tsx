@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${profile.name} | ${profile.role}`,
   description:
-    "Senior full-stack and cloud engineer building secure workflows, integrations, and AI-enabled internal platforms in Cyberjaya.",
+    "Senior Full-Stack Engineer in Cyberjaya building cloud platforms, secure APIs, payment integrations, and practical automation.",
   alternates: {
     canonical: "/",
   },
@@ -82,11 +82,12 @@ const structuredData = {
   email: `mailto:${profile.email}`,
   sameAs: [profile.linkedin],
   knowsAbout: [
-    "Full-stack engineering",
-    "Cloud architecture",
-    "Secure operational systems",
+    "Senior full-stack engineering",
+    "Cloud platforms",
+    "Secure APIs",
     "Payment integrations",
-    "Workflow automation",
+    "Practical automation",
+    "Government systems",
   ],
 };
 
