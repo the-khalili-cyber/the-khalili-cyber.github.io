@@ -1,11 +1,14 @@
+export type SystemCategory = "ai" | "pay";
+
 export type SelectedProject = {
-  reference: string;
+  id: string;
   employer: string;
   title: string;
   period: string;
-  problem: string;
-  contribution: string[];
-  outcome: string;
+  badge: string;
+  accent: "cyan" | "emerald";
+  categories: SystemCategory[];
+  summary: string;
   technologies: string[];
 };
 
@@ -14,194 +17,239 @@ export type ExperienceEntry = {
   employer: string;
   title: string;
   location: string;
-  focus: string;
+  current?: boolean;
+  summary: string;
+};
+
+export type CapabilityGroup = {
+  label: string;
+  accent: "cyan" | "emerald";
+  items: string[];
 };
 
 export const profile = {
   name: "Muhammad Khalili Kamal",
   shortName: "Khalili Kamal",
-  role: "Senior Full-Stack Engineer",
-  location: "Cyberjaya, Malaysia",
-  headline: "Senior Full-Stack Engineer",
+  handle: "the-khalili-cyber",
+  role: "Full Stack, Cloud & AI Automation Engineer",
+  headline: "Muhammad Khalili Kamal",
+  location: "Kuala Lumpur / Cyberjaya, Malaysia",
   introduction:
-    "I build cloud platforms, secure APIs, payment integrations, and practical automation that teams can operate with confidence.",
-  email: "the.khalili.kamal@gmail.com",
+    "Full Stack, Cloud & AI Automation Engineer with 7+ years building governed internal platforms, national payment gateways, and serverless workflows across Python/FastAPI, Laravel, React, and Azure/AWS.",
+  email: "khaliliasyraf@gmail.com",
+  github: "https://github.com/the-khalili-cyber",
   linkedin: "https://linkedin.com/in/muhammad-khalili-kamal-81ab78177",
   resumeUrl: "/muhammad-khalili-kamal-resume.pdf",
 } as const;
 
-export const atAGlance = [
-  { label: "Experience", value: "7+ years", note: "Production systems" },
-  { label: "Core", value: "Python · PHP · TypeScript", note: "FastAPI · Laravel · React" },
-  { label: "Cloud", value: "Azure · AWS · Google Cloud", note: "CI/CD · IaC · recovery" },
-  { label: "Domains", value: "Operations · Payments · GovTech", note: "Secure, integrated workflows" },
+export const heroHighlights = [
+  {
+    name: "CAMS Platform",
+    tag: "FastAPI · WS",
+    accent: "cyan" as const,
+    note: "Client account engine, AutoCount Cloud-to-on-prem bridge & Razorpay Curlec.",
+  },
+  {
+    name: "ICS + Visitor PWA",
+    tag: "MCP · Bicep",
+    accent: "emerald" as const,
+    note: "MCP AI knowledge chat, RBAC, NPRA/MOH rollback & QR/barcode PWA.",
+  },
+];
+
+export const heroMetrics = [
+  { value: "7+ yrs", label: "Shipped", accent: "neutral" as const },
+  { value: ">50%", label: "DB gain", accent: "cyan" as const },
+  { value: "8+", label: "Gateways", accent: "emerald" as const },
 ] as const;
 
 export const selectedProjects: SelectedProject[] = [
   {
-    reference: "SELECTED WORK / 01",
-    employer: "CryoCord Sdn Bhd",
-    title: "Internal operations and client account platforms",
-    period: "2026 — present",
-    problem:
-      "Sensitive HR, operational, and client-account workflows needed clearer ownership, stronger access boundaries, and dependable cloud delivery.",
-    contribution: [
-      "Built internal workflows with Kanban, calendars, granular RBAC, audit history, and deep-linked notifications.",
-      "Developed Python/FastAPI and PostgreSQL services for controlled client-data workflows, backed by automated tests.",
-      "Connected practical knowledge automation to governed internal context while keeping recovery and deployment visible.",
-    ],
-    outcome:
-      "Replaced fragmented coordination with shared operational surfaces designed for traceability, controlled access, and supportability.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "React",
-      "Azure",
-      "Google Cloud",
-      "Supabase",
-    ],
+    id: "cryocord-cams",
+    employer: "CryoCord",
+    title: "CAMS — Client Account Management",
+    period: "2026 — Present",
+    badge: "Realtime + Fintech",
+    accent: "cyan",
+    categories: ["ai", "pay"],
+    summary:
+      "Controlled client-data platform built with Python, FastAPI, PostgreSQL, and Pytest. Features React/React DOM workflows, WebSocket real-time dashboards for Sales Consultants/Admin/Ops, AutoCount Cloud-to-on-premises receipt sync, and end-to-end Razorpay Curlec integration on Azure Container Apps.",
+    technologies: ["FastAPI", "PostgreSQL", "React", "WebSockets", "Azure", "Curlec"],
   },
   {
-    reference: "SELECTED WORK / 02",
-    employer: "MY E.G. Services Berhad",
-    title: "Payment gateway and government systems",
-    period: "2020 — 2022",
-    problem:
-      "Public-facing services and payment flows had to remain correct across banking providers, asynchronous status changes, and production support.",
-    contribution: [
-      "Contributed to payment gateway services offered to businesses in Malaysia, with development responsibilities across integrations and production support.",
-      "Worked on banking and payment integrations including RHB, Maybank, Atome, and Ksher WeChat Pay.",
-      "Contributed to MySafeTravel and SafeQ systems supporting Ministry of Health workflows.",
-    ],
-    outcome:
-      "Delivered and supported high-trust integrations across payment, enterprise, and government boundaries.",
-    technologies: ["Laravel", "PHP", "SQL", "REST APIs", "Microservices", "Socket.IO"],
+    id: "cryocord-ics",
+    employer: "CryoCord",
+    title: "ICS & Parking/Visitor PWA",
+    period: "2026 — Present",
+    badge: "NPRA / MOH Compliant",
+    accent: "emerald",
+    categories: ["ai"],
+    summary:
+      "Internal operations system replacing legacy workflows with Kanban tracking, MCP AI knowledge chat, granular RBAC, audit logs, deep-linked notifications, and a QR/barcode parking & visitor PWA. Engineered with Supabase backups, Azure revision rollback, Entra ID SSO, Bicep IaC, and Google Cloud Run.",
+    technologies: ["MCP AI", "Bicep IaC", "Cloud Run", "Supabase", "Entra ID", "PWA"],
   },
   {
-    reference: "SELECTED WORK / 03",
+    id: "iqi-payments-ai",
     employer: "IQI Global",
-    title: "Performance, payments, and practical AI",
-    period: "2025",
-    problem:
-      "Commerce workflows needed faster data access, less payment dependency, and lower-friction inventory entry.",
-    contribution: [
-      "Optimized WordPress and Corcel query paths before adding new product surface area.",
-      "Built dedicated and event-payment functionality around real commercial workflows.",
-      "Connected image and voice extraction to structured inventory entry and property workflows.",
-    ],
-    outcome:
-      "Improved WordPress query efficiency by more than 50% while delivering payment and AI-assisted workflow improvements.",
-    technologies: ["PHP", "Laravel", "WordPress", "Corcel", "Node.js", "AWS Lambda", "LLM tools"],
+    title: "Payment Platform & AI Inventory",
+    period: "Feb — Aug 2025",
+    badge: ">50% Query Gain",
+    accent: "cyan",
+    categories: ["ai", "pay"],
+    summary:
+      "Optimized the Corcel/WordPress integration layer to improve query efficiency by more than 50%. Built a dedicated internal payment platform with Stripe event payments, shipped AI-assisted inventory extraction from image and voice input, and contributed to the IVM Dubai property valuation system.",
+    technologies: ["Laravel · Filament", "Stripe", "AWS Lambda", "Bun / Node", "LLM Tools"],
+  },
+  {
+    id: "myeg-gateway-moh",
+    employer: "MY E.G. Services",
+    title: "MYEG Payment Gateway & MoH Systems",
+    period: "2020 — 2022",
+    badge: "National Scale",
+    accent: "emerald",
+    categories: ["pay"],
+    summary:
+      "Developer in Charge for the MYEG Malaysia Payment Gateway—integrating RHB, Maybank, CardBiz, Atome, CCS, Ksher WeChat Pay, and MyDC crypto—alongside real-time Laravel and Socket.IO features for MySafeTravel and SafeQ supporting Malaysia's Ministry of Health.",
+    technologies: ["Laravel APIs", "Microservices", "Banking APIs", "Socket.IO", "AWS"],
   },
 ];
 
 export const experience: ExperienceEntry[] = [
   {
-    period: "Feb 2026 — present",
+    period: "Feb 2026 — Present",
     employer: "CryoCord Sdn Bhd",
     title: "Full Stack Developer (AI & Automation)",
-    location: "Cyberjaya",
-    focus: "Secure internal operations, client-data platforms, cloud delivery, and automation.",
+    location: "Cyberjaya, Malaysia",
+    current: true,
+    summary:
+      "Architected ICS and CAMS; provisioned Azure Container Apps/Functions, Bicep IaC, Google Cloud Run, Supabase, and Entra ID SSO; built AutoCount Cloud-to-on-prem connectivity and Razorpay Curlec integration; practicing AI agent workflows and harnesses.",
   },
   {
     period: "Oct 2025 — Jan 2026",
     employer: "MAP2U Sdn Bhd",
     title: "Senior Application Developer Engineer",
-    location: "Nilai",
-    focus: "Government and geospatial platforms including IRDA Insight, DisasterNow, NPIS, and Kampung Digital.",
+    location: "Nilai, Malaysia",
+    summary:
+      "Led the Insight module for IRDA and delivered features across DisasterNow, NPIS, and Kampung Digital Melaka initiatives; built CMS capabilities and enhanced PowerPoint report exports.",
   },
   {
     period: "Feb 2025 — Aug 2025",
     employer: "IQI Global",
     title: "Full Stack Developer",
     location: "Kuala Lumpur",
-    focus: "Commerce performance, payment systems, property workflows, and practical AI.",
+    summary:
+      "Improved WordPress/Corcel query efficiency by more than 50%, built a dedicated payment platform with Stripe event payments, delivered image/voice AI inventory tools, and contributed to the IVM Dubai valuation system.",
   },
   {
     period: "Jul 2023 — Feb 2025",
     employer: "Hemmersbach",
     title: "Software Development Specialist",
     location: "Kuala Lumpur",
-    focus: "Enterprise backend delivery, performance, testing, API documentation, and CI/CD practices.",
+    summary:
+      "Delivered enterprise backend logic, authenticated APIs, caching, query optimization, PEST/PHPUnit testing, Swagger API documentation, Laravel security sharing, and GitLab CI/CD automation.",
   },
   {
     period: "Mar 2023 — Jul 2023",
     employer: "DCAP Commercial / DCAP Holdings",
     title: "Senior Software Engineer",
     location: "Kuala Lumpur",
-    focus: "Live support workflows, case assignment, and memory-efficient data processing.",
+    summary:
+      "Delivered full-stack Laravel and Vue.js enhancements including live chat via Laravel Echo and Pusher, memory chunking optimization, productivity tracking, and automated case assignment.",
   },
   {
     period: "May 2022 — Nov 2022",
     employer: "UEM Sunrise Berhad",
     title: "Executive, PHP Developer",
     location: "Kuala Lumpur",
-    focus: "Internal health and sustainability systems with AWS delivery and enterprise identity.",
+    summary:
+      "Enhanced internal Covid-19 tracking and ESG sustainability systems while implementing AWS S3, CodeDeploy, Bitbucket Pipelines, and Microsoft Active Directory integration.",
   },
   {
     period: "Jun 2020 — May 2022",
     employer: "MY E.G. Services Berhad",
     title: "Software Developer",
     location: "Malaysia",
-    focus: "Payment gateway services, banking integrations, and government platforms.",
+    summary:
+      "Developer in Charge for MYEG Malaysia Payment Gateway (RHB, Maybank, CardBiz, Atome, CCS, Ksher WeChat Pay, MyDC) and contributor to MySafeTravel and SafeQ Covid-19 systems for Malaysia's Ministry of Health.",
   },
   {
     period: "Dec 2019 — May 2020",
     employer: "Unijaya Resources",
     title: "Web System and Mobile Apps Developer",
     location: "Kuala Lumpur",
-    focus: "Government and enterprise web/mobile applications, requirements, and user training.",
+    summary:
+      "Built government and enterprise web/mobile systems (MedCast2.0, eKonsular, TEKUN, LDP2M2, RAMCI/Experian), secure Laravel Passport APIs, and Ionic hybrid apps; trained staff on Git and secure APIs.",
+  },
+  {
+    period: "2016 — 2019",
+    employer: "Earlier Experience & Education",
+    title: "Backend Engineering Roles, PETRONAS Internship & UiTM",
+    location: "Malaysia",
+    summary:
+      "Backend/software roles at Vision Technology Consulting, HIERO7, Finexus Group, and Accenture; Data Analyst & Visualization Intern at PETRONAS (Focused Recognition on Data Visualization); B.Sc. (Hons) Information Technology at Universiti Teknologi MARA (Dean's List Award).",
   },
 ];
 
-export const capabilities = [
+export const capabilities: CapabilityGroup[] = [
   {
-    reference: "CAPABILITY / 01",
-    title: "Backend and data",
-    body: "APIs, service boundaries, data modelling, access control, auditability, and integration state.",
-    tools: ["Python", "FastAPI", "PHP", "Laravel", "Node.js", "PostgreSQL", "SQL"],
+    label: "Backend & Data",
+    accent: "cyan",
+    items: [
+      "Python",
+      "FastAPI",
+      "Pytest",
+      "PHP",
+      "Laravel",
+      "Yii2",
+      "Node.js",
+      "HonoJS",
+      "PostgreSQL",
+      "MySQL",
+      "MSSQL",
+    ],
   },
   {
-    reference: "CAPABILITY / 02",
-    title: "Frontend and workflow",
-    body: "Operational interfaces that make ownership, permissions, status, and next actions easy to understand.",
-    tools: ["React", "TypeScript", "Vue", "Next.js", "PWA", "Design systems"],
+    label: "Frontend & Realtime",
+    accent: "cyan",
+    items: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Vue.js",
+      "Tailwind CSS",
+      "Ionic",
+      "WebSockets",
+      "Laravel Echo",
+      "Pusher",
+    ],
   },
   {
-    reference: "CAPABILITY / 03",
-    title: "Cloud and production",
-    body: "Repeatable delivery with testing, observability, infrastructure as code, backup, rollback, and recovery.",
-    tools: ["Azure", "AWS", "Google Cloud", "Docker", "Bicep", "CI/CD", "Playwright"],
+    label: "Cloud & DevOps",
+    accent: "emerald",
+    items: [
+      "Azure Container Apps",
+      "Azure Functions",
+      "Azure Bicep",
+      "Entra ID / SSO",
+      "AWS Lambda & S3",
+      "Google Cloud Run",
+      "Supabase",
+      "Docker",
+      "CI/CD",
+    ],
   },
   {
-    reference: "CAPABILITY / 04",
-    title: "Integration and automation",
-    body: "Payments, identity, third-party APIs, data movement, MCP tools, and AI grounded in real operations.",
-    tools: ["REST APIs", "Payments", "Entra ID", "MCP", "LLM tools", "Workflow automation"],
+    label: "AI & Integrations",
+    accent: "emerald",
+    items: [
+      "MCP Knowledge Chat",
+      "AI Agent Harnesses",
+      "Image/Voice Extraction",
+      "Stripe",
+      "Razorpay Curlec",
+      "Banking Gateways",
+      "AutoCount Sync",
+      "RBAC & Audit Trails",
+    ],
   },
-] as const;
-
-export const services = [
-  {
-    reference: "01",
-    title: "Secure internal platforms",
-    body: "Turn fragmented operations into governed, auditable workflows across backend, frontend, data, and cloud.",
-  },
-  {
-    reference: "02",
-    title: "Payments and integrations",
-    body: "Design dependable contracts, state handling, reconciliation, and recovery across organizational boundaries.",
-  },
-  {
-    reference: "03",
-    title: "Cloud delivery and automation",
-    body: "Move systems toward repeatable releases, production visibility, and automation that solves real operational friction.",
-  },
-] as const;
-
-export const workingPrinciples = [
-  "Make ownership and source-of-truth decisions explicit.",
-  "Design permissions, failure paths, audit history, and recovery together.",
-  "Use AI only where it removes measurable workflow friction.",
-] as const;
+];

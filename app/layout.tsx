@@ -1,21 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { profile } from "../content/portfolio";
 import "./globals.css";
 
-const display = Instrument_Serif({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const sans = Inter({
+const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -27,8 +22,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${profile.name} | ${profile.role}`,
-  description:
-    "Senior Full-Stack Engineer in Cyberjaya building cloud platforms, secure APIs, payment integrations, and practical automation.",
+  description: profile.introduction,
   alternates: {
     canonical: "/",
   },
@@ -39,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: `${profile.name} | ${profile.role}`,
-    description: profile.headline,
+    description: profile.introduction,
     url: "/",
     siteName: `${profile.name} Portfolio`,
     images: [
@@ -47,14 +41,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1536,
         height: 1024,
-        alt: `${profile.headline} - ${profile.name}`,
+        alt: `${profile.name} — ${profile.role}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${profile.name} | ${profile.role}`,
-    description: profile.headline,
+    description: profile.introduction,
     images: ["/og.png"],
   },
   robots: {
@@ -66,30 +60,41 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F3F0E8",
+  themeColor: "#07080c",
 };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  alternateName: profile.handle,
   jobTitle: profile.role,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Cyberjaya",
+    addressLocality: "Kuala Lumpur",
     addressCountry: "MY",
   },
   email: `mailto:${profile.email}`,
-  sameAs: [profile.linkedin],
+  sameAs: [profile.github, profile.linkedin],
   knowsAbout: [
-    "Senior full-stack engineering",
-    "Cloud platforms",
-    "Secure APIs",
-    "Payment integrations",
-    "Practical automation",
-    "Government systems",
+    "Full stack engineering",
+    "Cloud and serverless architecture",
+    "Python and FastAPI",
+    "PHP and Laravel",
+    "React and TypeScript",
+    "Payment gateway integrations",
+    "AI agents and MCP workflows",
   ],
 };
+
+const themeInitScript = `(() => {
+  try {
+    const saved = localStorage.getItem("portfolio-theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.dataset.theme = saved;
+    }
+  } catch {}
+})();`;
 
 export default function RootLayout({
   children,
@@ -97,8 +102,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <body className={`${sans.variable} ${mono.variable}`}>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
         <script
           type="application/ld+json"

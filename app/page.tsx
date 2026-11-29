@@ -1,35 +1,15 @@
-import type { CSSProperties } from "react";
-import { AtAGlance } from "../components/AtAGlance";
+import { CopyEmailButton } from "../components/CopyEmailButton";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { SystemsShowcase } from "../components/SystemsShowcase";
+import { ThemeToggle } from "../components/ThemeToggle";
 import {
   capabilities,
   experience,
+  heroHighlights,
+  heroMetrics,
   profile,
   selectedProjects,
-  services,
-  workingPrinciples,
 } from "../content/portfolio";
-
-const revealDelay = (milliseconds: number) =>
-  ({ "--reveal-delay": `${milliseconds}ms` }) as CSSProperties;
-
-function SectionHeading({
-  label,
-  title,
-  description,
-}: {
-  label: string;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <header className="section-heading" data-reveal="rise">
-      <span className="section-label">{label}</span>
-      <h2>{title}</h2>
-      {description ? <p>{description}</p> : null}
-    </header>
-  );
-}
 
 export default function Home() {
   return (
@@ -40,217 +20,211 @@ export default function Home() {
       </a>
 
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Muhammad Khalili Kamal, home">
-          <span>KK</span>
-          <span>
-            KHALILI KAMAL
-            <small>SENIOR FULL-STACK ENGINEER / CYBERJAYA</small>
-          </span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#services">How I help</a>
-          <a
-            className="nav-resume"
-            href={profile.resumeUrl}
-            download="muhammad-khalili-kamal-resume.pdf"
-          >
-            Resume
+        <div className="nav-inner">
+          <a className="brand" href="#top" aria-label={`${profile.name}, home`}>
+            <span className="brand-dot" aria-hidden="true" />
+            <span>khalili.</span>
+            <span className="brand-handle">{profile.handle}</span>
           </a>
-          <a className="nav-cta" href="#contact">
-            Contact
-          </a>
-        </nav>
+
+          <nav className="site-nav" aria-label="Primary navigation">
+            <a className="nav-link" href="#systems">
+              Systems
+            </a>
+            <a className="nav-link" href="#career">
+              Career
+            </a>
+            <a className="nav-link" href="#stack">
+              Stack
+            </a>
+            <ThemeToggle />
+            <a
+              className="nav-resume"
+              href={profile.resumeUrl}
+              download="muhammad-khalili-kamal-resume.pdf"
+            >
+              Resume ↓
+            </a>
+          </nav>
+        </div>
       </header>
 
-      <main id="main-content">
-        <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div className="hero-kicker">
-              <span>{profile.name}</span>
-              <span>{profile.location}</span>
+      <main id="main-content" className="page-shell">
+        <section id="top" className="hero-grid" aria-labelledby="hero-title">
+          <div className="hero-main">
+            <div>
+              <div className="status-pill">
+                <span className="status-pill-dot" aria-hidden="true" />
+                <span>{profile.location} · 7+ Yrs Production</span>
+              </div>
+              <h1 id="hero-title">{profile.headline}</h1>
+              <p className="hero-bio">
+                Full Stack, Cloud &amp; AI Automation Engineer with 7+ years building governed internal platforms, national payment gateways, and serverless workflows across{" "}
+                <strong>Python/FastAPI</strong>, <strong>Laravel</strong>,{" "}
+                <strong>React</strong>, and <strong>Azure/AWS</strong>.
+              </p>
             </div>
-            <h1 id="hero-title">{profile.headline}</h1>
-            <p className="hero-intro">{profile.introduction}</p>
-            <ul className="hero-proofline" aria-label="Professional highlights">
-              <li>7+ years</li>
-              <li>Python · PHP · TypeScript</li>
-              <li>Azure · AWS · Google Cloud</li>
-              <li>Payments · GovTech · Operations</li>
-            </ul>
+
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">
-                View selected work <span aria-hidden="true">↓</span>
+              <CopyEmailButton email={profile.email} />
+              <a className="btn btn-ghost" href="#systems">
+                Explore systems ↓
               </a>
               <a
-                className="button button-secondary"
+                className="btn btn-ghost"
                 href={profile.resumeUrl}
                 download="muhammad-khalili-kamal-resume.pdf"
               >
-                Download resume <span aria-hidden="true">↓</span>
+                Download resume ↓
               </a>
-              <a className="button button-secondary" href={`mailto:${profile.email}`}>
-                Contact me <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <AtAGlance />
-        </section>
-
-        <section className="work-section section-shell" id="work">
-          <SectionHeading
-            label="SELECTED WORK / 01"
-            title="Work that connects systems to outcomes."
-            description="Three examples across internal operations, payment infrastructure, performance, and practical automation. Sensitive implementation details remain generalized."
-          />
-          <div className="project-list">
-            {selectedProjects.map((project, index) => (
-              <article
-                className="project"
-                key={project.employer}
-                data-reveal="rise"
-                style={revealDelay(index * 70)}
+              <a
+                className="btn btn-ghost"
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
               >
-                <header className="project-head">
-                  <span className="reference">{project.reference}</span>
-                  <div>
-                    <p>{project.employer} · {project.period}</p>
-                    <h3>{project.title}</h3>
-                  </div>
-                </header>
-                <div className="project-body">
-                  <div className="project-problem">
-                    <span className="detail-label">THE PROBLEM</span>
-                    <p>{project.problem}</p>
-                  </div>
-                  <div className="project-contribution">
-                    <span className="detail-label">MY CONTRIBUTION</span>
-                    <ul>
-                      {project.contribution.map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                  </div>
-                  <div className="project-result">
-                    <span className="detail-label">VERIFIED OUTCOME</span>
-                    <p>{project.outcome}</p>
-                  </div>
-                  <ul className="tag-list" aria-label={`${project.employer} technologies`}>
-                    {project.technologies.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="experience-section section-shell" id="experience">
-          <SectionHeading
-            label="CAREER RECORD / 02"
-            title="A named path through production engineering."
-            description="A compact view of my progression. Earlier roles and full details are available in the resume."
-          />
-          <ol className="experience-list">
-            {experience.map((item, index) => (
-              <li data-reveal="from-right" style={revealDelay(Math.min(index * 45, 220))} key={`${item.employer}-${item.period}`}>
-                <span className="experience-index">{String(index + 1).padStart(2, "0")}</span>
-                <span className="experience-period">{item.period}</span>
-                <div className="experience-role">
-                  <h3>{item.title}</h3>
-                  <p>{item.employer} · {item.location}</p>
-                </div>
-                <p className="experience-focus">{item.focus}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="capabilities-section section-shell" id="capabilities">
-          <SectionHeading
-            label="TECHNICAL CAPABILITIES / 03"
-            title="Senior depth across the delivery boundary."
-            description="I stay hands-on from system contracts and data through the interface, cloud release, and production support."
-          />
-          <div className="capability-grid">
-            {capabilities.map((capability, index) => (
-              <article key={capability.reference} data-reveal="rise" style={revealDelay((index % 2) * 70)}>
-                <span className="reference">{capability.reference}</span>
-                <h3>{capability.title}</h3>
-                <p>{capability.body}</p>
-                <ul className="tag-list">
-                  {capability.tools.map((tool) => <li key={tool}>{tool}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="services-section section-shell" id="services">
-          <SectionHeading
-            label="HOW I CAN HELP / 04"
-            title="Bring me in where delivery crosses boundaries."
-            description="Useful for hiring teams building core capability and clients who need senior ownership of a difficult system problem."
-          />
-          <div className="services-grid">
-            {services.map((service, index) => (
-              <article key={service.reference} data-reveal="rise" style={revealDelay(index * 70)}>
-                <span>{service.reference}</span>
-                <h3>{service.title}</h3>
-                <p>{service.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="about section-shell" id="about">
-          <SectionHeading label="ABOUT / 05" title="Engineering with operational context." />
-          <div className="about-grid">
-            <div className="about-copy" data-reveal="rise">
-              <p className="about-lede">
-                I&apos;m Muhammad Khalili Kamal, a senior full-stack engineer based in Cyberjaya.
-              </p>
-              <p>
-                Over more than seven years, I have built systems across payments, government platforms, enterprise operations, property technology, HR, and sensitive client-data workflows. I am strongest when a product needs someone who can connect business reality to architecture and stay accountable through production delivery.
-              </p>
+                GitHub ↗
+              </a>
+              <a
+                className="btn btn-ghost"
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn ↗
+              </a>
             </div>
-            <ol className="principle-list">
-              {workingPrinciples.map((principle, index) => (
-                <li key={principle} data-reveal="from-right" style={revealDelay(index * 70)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {principle}
-                </li>
+          </div>
+
+          <aside className="lum-card now-card" data-accent="emerald" aria-label="Current work at CryoCord">
+            <div className="now-head">
+              <span className="now-kicker">NOW BUILDING @ CRYOCORD</span>
+              <span className="badge badge-emerald">2026 — Present</span>
+            </div>
+
+            <div className="now-items">
+              {heroHighlights.map((item) => (
+                <div className="now-item" key={item.name}>
+                  <div className="now-item-top">
+                    <span>{item.name}</span>
+                    <span
+                      className={
+                        item.accent === "emerald" ? "now-tag-emerald" : "now-tag-cyan"
+                      }
+                    >
+                      {item.tag}
+                    </span>
+                  </div>
+                  <p>{item.note}</p>
+                </div>
               ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="contact section-shell" id="contact" aria-labelledby="contact-title">
-          <div className="contact-copy" data-reveal="rise">
-            <span className="section-label">NEXT CONVERSATION / 06</span>
-            <h2 id="contact-title">Need senior ownership of a difficult system?</h2>
-            <p>
-              Tell me what is fragile, delayed, or difficult to explain. We can start from the real operational problem and work toward the right technical shape.
-            </p>
-            <div className="contact-actions">
-              <a className="button button-light" href={`mailto:${profile.email}`}>{profile.email} ↗</a>
-              <a className="button button-outline-light" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-              <a className="button button-outline-light" href={profile.resumeUrl} download="muhammad-khalili-kamal-resume.pdf">Download resume ↓</a>
             </div>
-          </div>
-          <aside data-reveal="from-right" style={revealDelay(100)}>
-            <span className="reference">CURRENT POSITIONING</span>
-            <strong>Senior Full-Stack Engineer</strong>
-            <p>Cloud platforms · integrations · automation</p>
-            <p>Cyberjaya, Malaysia</p>
+
+            <div className="now-metrics">
+              {heroMetrics.map((metric) => (
+                <div key={metric.label}>
+                  <div className="metric-val" data-accent={metric.accent}>
+                    {metric.value}
+                  </div>
+                  <div className="metric-label">{metric.label}</div>
+                </div>
+              ))}
+            </div>
           </aside>
         </section>
-      </main>
 
-      <footer className="site-footer">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>Senior Full-Stack Engineer · Cyberjaya</span>
-        <a href="#top">Back to top ↑</a>
-      </footer>
+        <SystemsShowcase projects={selectedProjects} />
+
+        <section id="career" aria-labelledby="career-title">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">02 / Career Record</span>
+              <h2 id="career-title">7+ years across enterprise, govtech &amp; AI</h2>
+            </div>
+          </div>
+
+          <div className="lum-card career-card" data-accent="cyan">
+            {experience.map((entry, index) => (
+              <details
+                key={`${entry.employer}-${entry.period}`}
+                className="career-row"
+                open={index === 0}
+                data-reveal="rise"
+              >
+                <summary className="career-summary">
+                  <span className="career-title-wrap">
+                    <span
+                      className={entry.current ? "career-dot is-current" : "career-dot"}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <span className="career-role">{entry.title}</span>{" "}
+                      <span className="career-employer">· {entry.employer}</span>
+                    </span>
+                  </span>
+                  <span className="career-period">
+                    {entry.period} · {entry.location}
+                  </span>
+                </summary>
+                <p className="career-body">{entry.summary}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section id="stack" aria-labelledby="stack-title">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">03 / Technical Stack</span>
+              <h2 id="stack-title">Core tools &amp; infrastructure</h2>
+            </div>
+          </div>
+
+          <div className="stack-grid">
+            {capabilities.map((group) => (
+              <article
+                key={group.label}
+                className="lum-card stack-card"
+                data-accent={group.accent}
+                data-reveal="rise"
+              >
+                <span className="stack-label" data-accent={group.accent}>
+                  {group.label}
+                </span>
+                <p>{group.items.join(", ")}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="site-footer" id="contact">
+          <div>
+            <div className="footer-title">Let&apos;s build something dependable.</div>
+            <div className="footer-meta">
+              {profile.location} · {profile.email}
+            </div>
+          </div>
+
+          <nav className="footer-links" aria-label="Contact links">
+            <a className="footer-email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a
+              href={profile.resumeUrl}
+              download="muhammad-khalili-kamal-resume.pdf"
+            >
+              Resume ↓
+            </a>
+            <a href="#top">Top ↑</a>
+          </nav>
+        </footer>
+      </main>
     </>
   );
 }

@@ -14,31 +14,27 @@ async function render() {
   );
 }
 
-test("server-renders the clearer professional portfolio", async () => {
+test("server-renders the Obsidian Luminous portfolio with updated resume details", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
+  assert.match(html, /data-theme="dark"/);
   assert.match(html, /Muhammad Khalili Kamal/);
-  assert.match(html, /Senior Full-Stack Engineer/);
-  assert.match(html, /cloud platforms, secure APIs, payment integrations, and practical automation/i);
-  assert.match(html, /CryoCord Sdn Bhd/);
-  assert.match(html, /MY E\.G\. Services Berhad/);
-  assert.match(html, /IQI Global/);
+  assert.match(html, /Full Stack, Cloud &amp; AI Automation Engineer/);
+  assert.match(html, /CAMS — Client Account Management/);
+  assert.match(html, /ICS &amp; Parking\/Visitor PWA/);
+  assert.match(html, /Razorpay Curlec/);
   assert.match(html, /more than 50%/);
-  assert.match(html, /payment gateway services offered to businesses in Malaysia/);
-  assert.match(html, /RHB, Maybank, Atome, and Ksher WeChat Pay/);
-  assert.doesNotMatch(html, /CardBiz|CCS|Stripe|Razorpay Curlec|Malaysian payment gateway/);
-  assert.match(html, /Secure internal platforms/);
-  assert.match(html, /Payments and integrations/);
-  assert.match(html, /Cloud delivery and automation/);
+  assert.match(html, /MYEG Payment Gateway &amp; MoH Systems/);
+  assert.match(html, /MAP2U Sdn Bhd/);
+  assert.match(html, /href="https:\/\/github\.com\/the-khalili-cyber"/);
   assert.match(html, /href="\/muhammad-khalili-kamal-resume\.pdf"/);
   assert.match(html, /download="muhammad-khalili-kamal-resume\.pdf"/);
-  assert.match(html, /mailto:the\.khalili\.kamal@gmail\.com/);
-  assert.doesNotMatch(html, /khaliliasyraf@gmail\.com|0196776100/);
+  assert.match(html, /mailto:khaliliasyraf@gmail\.com/);
+  assert.doesNotMatch(html, /0196776100|the\.khalili\.kamal@gmail\.com/);
   assert.match(html, /application\/ld\+json/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
 test("keeps deployment and resume assets intentional", async () => {
@@ -56,8 +52,8 @@ test("keeps deployment and resume assets intentional", async () => {
   assert.match(content, /resumeUrl: "\/muhammad-khalili-kamal-resume\.pdf"/);
   assert.match(content, /export const experience/);
   assert.match(content, /export const selectedProjects/);
-  assert.match(content, /export const services/);
-  assert.ok(resume.size > 5_000);
+  assert.match(content, /export const capabilities/);
+  assert.ok(resume.size > 10_000);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.match(workflow, /actions\/deploy-pages/);
   assert.match(readme, /Public launch checklist/);
