@@ -73,4 +73,21 @@ test.describe("portfolio", () => {
     );
     expect(horizontalOverflow).toBeLessThanOrEqual(1);
   });
+
+  test("mounts cursor pixel canvas and reveals sentinel at bottom scroll", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/reveal-ready/);
+    await expect(page.locator(".fx-cursor-canvas")).toBeAttached();
+    await expect(page.locator(".sentinel-stage")).toBeAttached();
+
+    await page.mouse.move(240, 220);
+    await page.mouse.move(320, 280);
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.locator(".sentinel-badge")).toHaveClass(/is-visible/);
+    expect(errors).toEqual([]);
+  });
 });

@@ -1,5 +1,7 @@
 import { CopyEmailButton } from "../components/CopyEmailButton";
+import { GridSnapCursor } from "../components/GridSnapCursor";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { SentinelScene } from "../components/SentinelScene";
 import { SystemsShowcase } from "../components/SystemsShowcase";
 import { ThemeToggle } from "../components/ThemeToggle";
 import {
@@ -15,6 +17,8 @@ export default function Home() {
   return (
     <>
       <ScrollReveal />
+      <SentinelScene />
+      <GridSnapCursor />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
