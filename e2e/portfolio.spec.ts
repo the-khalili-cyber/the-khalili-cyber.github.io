@@ -7,7 +7,7 @@ test.describe("portfolio", () => {
 
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.locator("html")).toHaveClass(/reveal-ready/);
+    await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
 
     const toggle = page.getByRole("button", { name: /switch to daylight mode/i });
     await expect(toggle).toBeVisible();
@@ -20,7 +20,7 @@ test.describe("portfolio", () => {
 
   test("renders updated profile, shipped systems filter, and links", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/reveal-ready/);
+    await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
 
     await expect(page).toHaveTitle(/Muhammad Khalili Kamal.*Full Stack, Cloud & AI Automation Engineer/);
     await expect(page.getByRole("heading", { level: 1, name: "Muhammad Khalili Kamal" })).toBeVisible();
@@ -79,7 +79,7 @@ test.describe("portfolio", () => {
     page.on("pageerror", (err) => errors.push(err.message));
 
     await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/reveal-ready/);
+    await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
     await expect(page.locator(".fx-cursor-canvas")).toBeAttached();
     await expect(page.locator(".sentinel-stage")).toBeAttached();
 

@@ -208,6 +208,7 @@ function buildCuteCompanionRig(disposables: Disposable[]) {
 export function SentinelScene() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [mobilePeek, setMobilePeek] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -279,8 +280,9 @@ export function SentinelScene() {
     let smoothScroll = 0;
     let targetScroll = 0;
     let revealedState = false;
+    let mobilePeekState = false;
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startMs = performance.now();
 
     function readScrollProgress() {
       const maxScroll = Math.max(
@@ -329,35 +331,37 @@ export function SentinelScene() {
       let isEdgePeek = false;
       let peekSide: "right" | "left" | "none" = "none";
 
+      // Symmetric peek depth: ensures Right & Left peeks match across iPhone & Desktop
+      const peekInset = isNarrow ? -0.04 : 0.26;
+      const hiddenOffset = 0.78;
+
       if (p < 0.32) {
-        // STAGE 1: Already peeking curiously from RIGHT edge at top, then ducking out
+        // STAGE 1: Peeking curiously from RIGHT edge at top, then ducking out
         const local = p / 0.32;
         const pop =
           local < 0.55
             ? 0.85 + Math.sin((local / 0.55) * Math.PI) * 0.15
             : Math.max(0, 0.85 * (1 - (local - 0.55) / 0.45));
-        const inset = (isNarrow ? 0.34 : 0.48) * pop;
-        tx = halfW + 0.52 - inset * 1.6;
-        ty = 0.45 - local * 0.22;
+        tx = halfW + hiddenOffset * (1 - pop) - peekInset * pop;
+        ty = (isNarrow ? 1.02 : 0.45) - local * 0.18;
         tz = 0.2;
-        yaw = -0.52;
-        roll = 0.36 * pop;
+        yaw = -0.5;
+        roll = 0.34 * pop;
         isEdgePeek = true;
         peekSide = "right";
       } else if (p < 0.76) {
-        // STAGE 2: Peeking sideways from LEFT edge mid-page, then ducking out
+        // STAGE 2: Peeking symmetrically from LEFT edge mid-page, then ducking out
         const local = (p - 0.32) / 0.44;
         let pop = 0;
         if (local < 0.22) pop = local / 0.22;
         else if (local < 0.78) pop = 1;
         else pop = 1 - (local - 0.78) / 0.22;
 
-        const inset = (isNarrow ? 0.24 : 0.42) * pop;
-        tx = -(halfW + 0.58 - inset * 1.6);
-        ty = 0.1 - local * 0.25;
+        tx = -(halfW + hiddenOffset * (1 - pop) - peekInset * pop);
+        ty = (isNarrow ? 0.58 : 0.12) - local * 0.18;
         tz = 0.2;
-        yaw = 0.52;
-        roll = -0.36 * pop;
+        yaw = 0.5;
+        roll = -0.34 * pop;
         isEdgePeek = true;
         peekSide = "left";
       } else {
@@ -365,11 +369,11 @@ export function SentinelScene() {
         const local = (p - 0.76) / 0.24;
         const climbEase = 1 - Math.pow(1 - local, 3);
         tx = 0;
-        ty = -(halfH + 1.05) + climbEase * (isNarrow ? 1.78 : 1.92);
+        ty = -(halfH + 1.05) + climbEase * (isNarrow ? 1.84 : 1.92);
         tz = 0.35;
         yaw = 0;
         roll = 0;
-        scale = (isNarrow ? 0.66 : 0.82) * (0.88 + climbEase * 0.12);
+        scale = (isNarrow ? 0.58 : 0.82) * (0.88 + climbEase * 0.12);
       }
 
       const bob = reducedMotion ? 0 : Math.sin(elapsed * 2.2) * 0.045;
@@ -427,6 +431,11 @@ export function SentinelScene() {
         revealedState = isBottomReveal;
         setRevealed(isBottomReveal);
       }
+      const nextMobilePeek = isNarrow && isEdgePeek && peekSide === "left";
+      if (nextMobilePeek !== mobilePeekState) {
+        mobilePeekState = nextMobilePeek;
+        setMobilePeek(nextMobilePeek);
+      }
     }
 
     if (reducedMotion) {
@@ -435,7 +444,7 @@ export function SentinelScene() {
     } else {
       const animate = () => {
         rafId = window.requestAnimationFrame(animate);
-        const elapsed = clock.getElapsedTime();
+        const elapsed = (performance.now() - startMs) / 1000;
         smoothScroll += (targetScroll - smoothScroll) * 0.095;
         applyPose(elapsed, smoothScroll);
         renderer.render(scene, camera);
@@ -455,7 +464,10 @@ export function SentinelScene() {
   }, []);
 
   return (
-    <div className="sentinel-stage" aria-hidden="true">
+    <div
+      className={mobilePeek ? "sentinel-stage is-mobile-peek" : "sentinel-stage"}
+      aria-hidden="true"
+    >
       <div ref={containerRef} className="sentinel-webgl" />
       <div className={revealed ? "sentinel-badge is-visible" : "sentinel-badge"}>
         {"Hi, I'm Mister Bobot. Ready to build 🚀"}
