@@ -1,20 +1,20 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("portfolio", () => {
-  test("defaults to Obsidian dark mode and toggles to Daylight mode", async ({ page }) => {
+  test("defaults to Daylight light mode and toggles to Obsidian mode", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
 
-    const toggle = page.getByRole("button", { name: /switch to daylight mode/i });
+    const toggle = page.getByRole("button", { name: /switch to obsidian mode/i });
     await expect(toggle).toBeVisible();
     await toggle.click();
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(page.getByRole("button", { name: /switch to obsidian mode/i })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByRole("button", { name: /switch to daylight mode/i })).toBeVisible();
     expect(errors).toEqual([]);
   });
 

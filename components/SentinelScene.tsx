@@ -200,6 +200,7 @@ function buildCuteCompanionRig(disposables: Disposable[]) {
     cheekRight,
     smile,
     thruster,
+    pearlMat,
     cyanGlowMat,
     mintGlowMat,
   };
@@ -208,7 +209,6 @@ function buildCuteCompanionRig(disposables: Disposable[]) {
 export function SentinelScene() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [mobilePeek, setMobilePeek] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -280,7 +280,6 @@ export function SentinelScene() {
     let smoothScroll = 0;
     let targetScroll = 0;
     let revealedState = false;
-    let mobilePeekState = false;
     let rafId = 0;
     const startMs = performance.now();
 
@@ -318,6 +317,10 @@ export function SentinelScene() {
       starMat.opacity = isLight ? 0.24 : 0.42;
       stars.position.y = p * 0.75;
 
+      // Adapt shell tone & ambient light so Mister Bobot keeps crisp 3D contrast on Daylight
+      rig.pearlMat.color.setHex(isLight ? 0xd2dce8 : 0xe6edf7);
+      hemi.intensity = isLight ? 1.1 : 1.5;
+
       // Exact visible viewport half-width at z = 0
       const halfW = Math.tan(THREE.MathUtils.degToRad(20)) * camera.position.z * camera.aspect;
       const halfH = Math.tan(THREE.MathUtils.degToRad(20)) * camera.position.z;
@@ -327,12 +330,12 @@ export function SentinelScene() {
       let tz = 0;
       let yaw = 0;
       let roll = 0;
-      let scale = isNarrow ? 0.62 : 0.78;
+      let scale = isNarrow ? 0.54 : 0.78;
       let isEdgePeek = false;
       let peekSide: "right" | "left" | "none" = "none";
 
-      // Symmetric peek depth: ensures Right & Left peeks match across iPhone & Desktop
-      const peekInset = isNarrow ? -0.04 : 0.26;
+      // Symmetric peek depth behind cards on mobile so text is never covered
+      const peekInset = isNarrow ? 0.04 : 0.26;
       const hiddenOffset = 0.78;
 
       if (p < 0.32) {
@@ -343,7 +346,7 @@ export function SentinelScene() {
             ? 0.85 + Math.sin((local / 0.55) * Math.PI) * 0.15
             : Math.max(0, 0.85 * (1 - (local - 0.55) / 0.45));
         tx = halfW + hiddenOffset * (1 - pop) - peekInset * pop;
-        ty = (isNarrow ? 1.02 : 0.45) - local * 0.18;
+        ty = (isNarrow ? 1.32 : 0.45) - local * 0.14;
         tz = 0.2;
         yaw = -0.5;
         roll = 0.34 * pop;
@@ -431,11 +434,6 @@ export function SentinelScene() {
         revealedState = isBottomReveal;
         setRevealed(isBottomReveal);
       }
-      const nextMobilePeek = isNarrow && isEdgePeek && peekSide === "left";
-      if (nextMobilePeek !== mobilePeekState) {
-        mobilePeekState = nextMobilePeek;
-        setMobilePeek(nextMobilePeek);
-      }
     }
 
     if (reducedMotion) {
@@ -464,10 +462,7 @@ export function SentinelScene() {
   }, []);
 
   return (
-    <div
-      className={mobilePeek ? "sentinel-stage is-mobile-peek" : "sentinel-stage"}
-      aria-hidden="true"
-    >
+    <div className="sentinel-stage" aria-hidden="true">
       <div ref={containerRef} className="sentinel-webgl" />
       <div className={revealed ? "sentinel-badge is-visible" : "sentinel-badge"}>
         {"Hi, I'm Mister Bobot. Ready to build 🚀"}

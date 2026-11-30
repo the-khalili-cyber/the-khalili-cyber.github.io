@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07080c",
+  themeColor: "#f8fafc",
 };
 
 const structuredData = {
@@ -89,7 +89,7 @@ const structuredData = {
 
 const themeInitScript = `(() => {
   try {
-    const saved = localStorage.getItem("portfolio-theme");
+    const saved = localStorage.getItem("portfolio-theme-v2");
     if (saved === "light" || saved === "dark") {
       document.documentElement.dataset.theme = saved;
     }
@@ -102,7 +102,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <body className={`${sans.variable} ${mono.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
