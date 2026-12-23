@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import { profile } from "../content/portfolio";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const display = Syne({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const sans = Hanken_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -60,7 +66,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f8fafc",
+  themeColor: "#05070d",
 };
 
 const structuredData = {
@@ -92,6 +98,8 @@ const themeInitScript = `(() => {
     const saved = localStorage.getItem("portfolio-theme-v2");
     if (saved === "light" || saved === "dark") {
       document.documentElement.dataset.theme = saved;
+    } else {
+      document.documentElement.dataset.theme = "dark";
     }
   } catch {}
 })();`;
@@ -102,8 +110,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
-      <body className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <body className={`${display.variable} ${sans.variable} ${mono.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
         <script

@@ -1,24 +1,24 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("portfolio", () => {
-  test("defaults to Daylight light mode and toggles to Obsidian mode", async ({ page }) => {
+  test("defaults to Obsidian dark mode and toggles to Daylight mode", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
 
-    const toggle = page.getByRole("button", { name: /switch to obsidian mode/i });
+    const toggle = page.getByRole("button", { name: /switch to daylight mode/i });
     await expect(toggle).toBeVisible();
     await toggle.click();
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByRole("button", { name: /switch to daylight mode/i })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.getByRole("button", { name: /switch to obsidian mode/i })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test("renders updated profile, shipped systems filter, and links", async ({ page }) => {
+  test("renders profile, editorial systems chapters, filter transitions, blueprint drawer, and career jump links", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
 
@@ -29,12 +29,31 @@ test.describe("portfolio", () => {
     const systems = page.locator("#systems");
     await expect(systems.locator("article")).toHaveCount(4);
 
-    await systems.getByRole("button", { name: "Payments & Gov" }).click();
+    await systems.getByRole("button", { name: /payments & gov/i }).click();
     await expect(systems.locator("article")).toHaveCount(3);
 
-    await systems.getByRole("button", { name: "All (4)" }).click();
+    await systems.getByRole("button", { name: /all \(4\)/i }).click();
     await expect(systems.locator("article")).toHaveCount(4);
-    await expect(systems.locator("article").last()).toHaveCSS("opacity", "1");
+
+    // Open the architecture blueprint drawer and step to next system
+    await systems.locator("article").first().getByRole("button", { name: /inspect architecture/i }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Key Design Decisions")).toBeVisible();
+    await dialog.getByRole("button", { name: /next system/i }).click();
+    await expect(dialog.getByRole("heading", { name: /ICS & Parking\/Visitor PWA/i })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    // Expand all career roles and jump straight into a linked system drawer
+    const career = page.locator("#career");
+    await career.scrollIntoViewIfNeeded();
+    await career.getByRole("button", { name: /expand all roles/i }).click();
+    await career.getByRole("button", { name: /inspect myeg gateway/i }).click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: /MYEG Payment Gateway/i })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
 
     await expect(page.getByRole("link", { name: /github/i }).first()).toHaveAttribute(
       "href",
@@ -74,20 +93,26 @@ test.describe("portfolio", () => {
     expect(horizontalOverflow).toBeLessThanOrEqual(1);
   });
 
-  test("mounts cursor pixel canvas and reveals sentinel at bottom scroll", async ({ page }) => {
+  test("mounts 3D artifact stage and supports drag rotation and scroll choreography", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
-    await expect(page.locator(".fx-cursor-canvas")).toBeAttached();
-    await expect(page.locator(".sentinel-stage")).toBeAttached();
+    await expect(page.locator(".artifact-stage")).toBeAttached();
+    const orbitZone = page.locator(".hero-orbit-zone");
+    await expect(orbitZone).toBeVisible();
 
-    await page.mouse.move(240, 220);
-    await page.mouse.move(320, 280);
+    const box = await orbitZone.boundingBox();
+    if (box) {
+      await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.72, box.y + box.height * 0.35, { steps: 6 });
+      await page.mouse.up();
+    }
 
+    await expect(page.locator(".orbit-hint")).toHaveClass(/is-interacted/);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(page.locator(".sentinel-badge")).toHaveClass(/is-visible/);
     expect(errors).toEqual([]);
   });
 });

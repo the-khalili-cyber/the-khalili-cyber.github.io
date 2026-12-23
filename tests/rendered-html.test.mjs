@@ -14,13 +14,13 @@ async function render() {
   );
 }
 
-test("server-renders the Obsidian Luminous portfolio with updated resume details", async () => {
+test("server-renders the Obsidian Aurora portfolio with updated resume details", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /data-theme="light"/);
+  assert.match(html, /data-theme="dark"/);
   assert.match(html, /Muhammad Khalili Kamal/);
   assert.match(html, /Full Stack, Cloud &amp; AI Automation Engineer/);
   assert.match(html, /CAMS — Client Account Management/);

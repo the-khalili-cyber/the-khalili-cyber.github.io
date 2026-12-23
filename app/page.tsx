@@ -1,11 +1,14 @@
+import { AuroraArtifactScene } from "../components/AuroraArtifactScene";
+import { CareerTimeline } from "../components/CareerTimeline";
 import { CopyEmailButton } from "../components/CopyEmailButton";
-import { GridSnapCursor } from "../components/GridSnapCursor";
+import { MotionProvider } from "../components/MotionProvider";
+import { PointerAura } from "../components/PointerAura";
 import { ScrollReveal } from "../components/ScrollReveal";
-import { SentinelScene } from "../components/SentinelScene";
+import { SiteNav } from "../components/SiteNav";
 import { SystemsShowcase } from "../components/SystemsShowcase";
-import { ThemeToggle } from "../components/ThemeToggle";
 import {
   capabilities,
+  credentials,
   experience,
   heroHighlights,
   heroMetrics,
@@ -15,172 +18,207 @@ import {
 
 export default function Home() {
   return (
-    <>
+    <MotionProvider>
+      <div className="aurora-backdrop" aria-hidden="true" />
       <ScrollReveal />
-      <SentinelScene />
-      <GridSnapCursor />
+      <AuroraArtifactScene />
+      <PointerAura />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
 
-      <header className="site-header">
-        <div className="nav-inner">
-          <a className="brand" href="#top" aria-label={`${profile.name}, home`}>
-            <span className="brand-dot" aria-hidden="true" />
-            <span>khalili.</span>
-            <span className="brand-handle">{profile.handle}</span>
-          </a>
-
-          <nav className="site-nav" aria-label="Primary navigation">
-            <a className="nav-link" href="#systems">
-              Systems
-            </a>
-            <a className="nav-link" href="#career">
-              Career
-            </a>
-            <a className="nav-link" href="#stack">
-              Stack
-            </a>
-            <ThemeToggle />
-            <a
-              className="nav-resume"
-              href={profile.resumeUrl}
-              download="muhammad-khalili-kamal-resume.pdf"
-            >
-              Resume ↓
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteNav
+        name={profile.name}
+        handle={profile.handle}
+        resumeUrl={profile.resumeUrl}
+      />
 
       <main id="main-content" className="page-shell">
         <section id="top" className="hero-grid" aria-labelledby="hero-title">
           <div className="hero-main">
-            <div>
-              <div className="status-pill">
-                <span className="status-pill-dot" aria-hidden="true" />
-                <span>{profile.location} · 7+ Yrs Production</span>
-              </div>
-              <h1 id="hero-title">{profile.headline}</h1>
-              <p className="hero-bio">
-                Full Stack, Cloud &amp; AI Automation Engineer with 7+ years building governed internal platforms, national payment gateways, and serverless workflows across{" "}
-                <strong>Python/FastAPI</strong>, <strong>Laravel</strong>,{" "}
-                <strong>React</strong>, and <strong>Azure/AWS</strong>.
-              </p>
+            <div className="status-pill">
+              <span className="status-pill-dot" aria-hidden="true" />
+              <span>{profile.location} · 7+ Yrs Production</span>
             </div>
+
+            <h1 id="hero-title">{profile.headline}</h1>
+            <p className="hero-role">{profile.role}</p>
+
+            <p className="hero-bio">
+              Building governed internal platforms, national payment gateways, and serverless AI workflows across{" "}
+              <strong>Python/FastAPI</strong>, <strong>Laravel</strong>,{" "}
+              <strong>React</strong>, and <strong>Azure/AWS</strong>.
+            </p>
 
             <div className="hero-actions">
               <CopyEmailButton email={profile.email} />
               <a className="btn btn-ghost" href="#systems">
-                Explore systems ↓
+                <span>Explore systems</span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
               </a>
               <a
                 className="btn btn-ghost"
                 href={profile.resumeUrl}
                 download="muhammad-khalili-kamal-resume.pdf"
               >
-                Download resume ↓
+                <span>Download resume</span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
               </a>
+            </div>
+
+            <div className="hero-links-row">
               <a
-                className="btn btn-ghost"
+                className="text-link"
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
               >
-                GitHub ↗
+                <span>GitHub</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
               </a>
               <a
-                className="btn btn-ghost"
+                className="text-link"
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
               >
-                LinkedIn ↗
+                <span>LinkedIn</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
               </a>
             </div>
           </div>
 
-          <aside className="lum-card now-card" data-accent="emerald" aria-label="Current work at CryoCord">
-            <div className="now-head">
-              <span className="now-kicker">NOW BUILDING @ CRYOCORD</span>
-              <span className="badge badge-emerald">2026 — Present</span>
+          <div className="hero-visual-col">
+            <div
+              className="hero-orbit-zone"
+              aria-label="Interactive 3D iridescent glass artifact. Drag to rotate 360 degrees."
+            >
+              <span className="orbit-hint" aria-hidden="true">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                <span>Drag to rotate · 360°</span>
+              </span>
             </div>
 
-            <div className="now-items">
-              {heroHighlights.map((item) => (
-                <div className="now-item" key={item.name}>
-                  <div className="now-item-top">
-                    <span>{item.name}</span>
-                    <span
-                      className={
-                        item.accent === "emerald" ? "now-tag-emerald" : "now-tag-cyan"
-                      }
-                    >
-                      {item.tag}
-                    </span>
-                  </div>
-                  <p>{item.note}</p>
-                </div>
-              ))}
-            </div>
+            <aside
+              className="glass-card now-card"
+              data-accent="emerald"
+              aria-label="Current work at CryoCord"
+            >
+              <div className="now-head">
+                <span className="now-title">Now building at CryoCord</span>
+                <span className="badge badge-emerald">2026 - Present</span>
+              </div>
 
-            <div className="now-metrics">
-              {heroMetrics.map((metric) => (
-                <div key={metric.label}>
-                  <div className="metric-val" data-accent={metric.accent}>
-                    {metric.value}
+              <div className="now-items">
+                {heroHighlights.map((item) => (
+                  <div className="now-item" key={item.name}>
+                    <div className="now-item-top">
+                      <span>{item.name}</span>
+                      <span
+                        className={
+                          item.accent === "emerald"
+                            ? "now-tag-emerald"
+                            : "now-tag-cyan"
+                        }
+                      >
+                        {item.tag}
+                      </span>
+                    </div>
+                    <p>{item.note}</p>
                   </div>
-                  <div className="metric-label">{metric.label}</div>
-                </div>
-              ))}
-            </div>
-          </aside>
+                ))}
+              </div>
+
+              <div className="now-metrics">
+                {heroMetrics.map((metric) => (
+                  <div key={metric.label}>
+                    <div className="metric-val" data-accent={metric.accent}>
+                      {metric.value}
+                    </div>
+                    <div className="metric-label">{metric.label}</div>
+                  </div>
+                ))}
+              </div>
+            </aside>
+          </div>
         </section>
 
         <SystemsShowcase projects={selectedProjects} />
 
-        <section id="career" aria-labelledby="career-title">
-          <div className="section-head">
-            <div>
-              <span className="section-kicker">02 / Career Record</span>
-              <h2 id="career-title">7+ years across enterprise, govtech &amp; AI</h2>
-            </div>
-          </div>
-
-          <div className="lum-card career-card" data-accent="cyan">
-            {experience.map((entry, index) => (
-              <details
-                key={`${entry.employer}-${entry.period}`}
-                className="career-row"
-                open={index === 0}
-                data-reveal="rise"
-              >
-                <summary className="career-summary">
-                  <span className="career-title-wrap">
-                    <span
-                      className={entry.current ? "career-dot is-current" : "career-dot"}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="career-role">{entry.title}</span>{" "}
-                      <span className="career-employer">· {entry.employer}</span>
-                    </span>
-                  </span>
-                  <span className="career-period">
-                    {entry.period} · {entry.location}
-                  </span>
-                </summary>
-                <p className="career-body">{entry.summary}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <CareerTimeline experience={experience} credentials={credentials} />
 
         <section id="stack" aria-labelledby="stack-title">
           <div className="section-head">
             <div>
-              <span className="section-kicker">03 / Technical Stack</span>
               <h2 id="stack-title">Core tools &amp; infrastructure</h2>
+              <p className="section-sub">
+                Technologies shipped in regulated enterprise, fintech, and cloud-native environments.
+              </p>
             </div>
           </div>
 
@@ -188,7 +226,7 @@ export default function Home() {
             {capabilities.map((group) => (
               <article
                 key={group.label}
-                className="lum-card stack-card"
+                className="glass-card stack-card"
                 data-accent={group.accent}
                 data-reveal="rise"
               >
@@ -223,12 +261,12 @@ export default function Home() {
               href={profile.resumeUrl}
               download="muhammad-khalili-kamal-resume.pdf"
             >
-              Resume ↓
+              Resume
             </a>
-            <a href="#top">Top ↑</a>
+            <a href="#top">Back to top</a>
           </nav>
         </footer>
       </main>
-    </>
+    </MotionProvider>
   );
 }
