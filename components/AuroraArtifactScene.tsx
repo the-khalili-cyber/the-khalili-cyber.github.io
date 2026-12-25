@@ -311,7 +311,7 @@ export function AuroraArtifactScene() {
     let loadedRoot: THREE.Object3D | null = null;
 
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    const modelUrl = `${basePath}/models/obsidian-monolith.glb`;
+    const modelUrl = `${basePath}/models/obsidian-monolith.glb?v=2026-knot-v2`;
 
     const loader = new GLTFLoader();
     loader.load(
