@@ -162,7 +162,7 @@ export function AuroraArtifactScene() {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -207,25 +207,25 @@ export function AuroraArtifactScene() {
     const spinGroup = new THREE.Group();
     stageGroup.add(spinGroup);
 
-    // Shared theme-adaptive Liquid Glass optical material + machined titanium
+    // Shared theme-adaptive Liquid Glass shell + Iridescent Obsidian Chrome heart
     const glassMat = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0xdff4ff,
+        color: 0xdcf4ff,
         metalness: 0.02,
-        roughness: 0.05,
-        transmission: 0.92,
-        thickness: 1.45,
-        ior: 1.46,
-        dispersion: 0.65,
+        roughness: 0.04,
+        transmission: 0.9,
+        thickness: 1.6,
+        ior: 1.48,
+        dispersion: 0.7,
         clearcoat: 1.0,
         clearcoatRoughness: 0.03,
-        iridescence: 0.85,
-        iridescenceIOR: 1.35,
-        iridescenceThicknessMinimum: 160,
-        iridescenceThicknessMaximum: 560,
+        iridescence: 0.95,
+        iridescenceIOR: 1.38,
+        iridescenceThicknessMinimum: 180,
+        iridescenceThicknessMaximum: 600,
         attenuationColor: new THREE.Color(0x0c4a6e),
-        attenuationDistance: 2.2,
-        envMapIntensity: 1.85,
+        attenuationDistance: 2.6,
+        envMapIntensity: 1.9,
         transparent: true,
         opacity: 1.0,
       }),
@@ -233,12 +233,16 @@ export function AuroraArtifactScene() {
 
     const metalMat = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0x334155,
-        metalness: 0.92,
-        roughness: 0.16,
-        clearcoat: 0.6,
-        clearcoatRoughness: 0.08,
-        envMapIntensity: 1.55,
+        color: 0x0b1524,
+        metalness: 0.9,
+        roughness: 0.14,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        iridescence: 1.0,
+        iridescenceIOR: 1.42,
+        iridescenceThicknessMinimum: 200,
+        iridescenceThicknessMaximum: 620,
+        envMapIntensity: 1.75,
       }),
     );
 
@@ -330,10 +334,10 @@ export function AuroraArtifactScene() {
             child.material?.dispose?.();
           }
 
-          if (matName.includes("LiquidGlassShell") || child.name.includes("Glass")) {
+          if (matName.includes("LiquidGlassShell") || child.name.includes("LiquidGlass")) {
             child.material = glassMat;
             child.renderOrder = 2;
-          } else if (matName.includes("MachinedMetal") || child.name.includes("CoreFrame")) {
+          } else if (matName.includes("MachinedMetal") || child.name.includes("ObsidianCore")) {
             child.material = metalMat;
             child.renderOrder = 1;
           } else if (matName.includes("EnergyCoreMat") || child.name.includes("EnergyCore")) {
@@ -388,7 +392,11 @@ export function AuroraArtifactScene() {
     let rafId = 0;
     let accentBias = 0;
     let targetAccentBias = 0;
-    let cachedZoneRect: { cx: number; cy: number; h: number } | null = null;
+    let cachedZone: { docTop: number; cx: number; h: number } | null = null;
+    let cachedMaxScroll = 1;
+    let lastStageOpacity = -1;
+    let lastMixerScroll = -1;
+    let isPageHidden = document.hidden;
     const startMs = performance.now();
 
     function getOrbitZone(): HTMLElement | null {
@@ -396,26 +404,25 @@ export function AuroraArtifactScene() {
     }
 
     function updateZoneCache() {
+      cachedMaxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
       const zoneEl = getOrbitZone();
       if (!zoneEl) {
-        cachedZoneRect = null;
+        cachedZone = null;
         return;
       }
       const rect = zoneEl.getBoundingClientRect();
-      cachedZoneRect = {
+      cachedZone = {
+        docTop: rect.top + window.scrollY + rect.height * 0.44,
         cx: ((rect.left + rect.width / 2) / Math.max(1, window.innerWidth)) * 2 - 1,
-        cy: -(((rect.top + rect.height * 0.44) / Math.max(1, window.innerHeight)) * 2 - 1),
         h: rect.height,
       };
     }
 
     function readScrollProgress() {
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight,
-      );
-      targetScroll = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      updateZoneCache();
+      targetScroll = Math.max(0, Math.min(1, window.scrollY / cachedMaxScroll));
     }
 
     function onAccentShift(e: Event) {
@@ -430,14 +437,15 @@ export function AuroraArtifactScene() {
       lastY = e.clientY;
       velYaw = 0;
       velPitch = 0;
-      getOrbitZone()?.classList.add("is-dragging");
+      const zoneEl = getOrbitZone();
+      zoneEl?.classList.add("is-dragging");
       try {
         (e.currentTarget as HTMLElement)?.setPointerCapture?.(e.pointerId);
       } catch {}
 
       if (!hasInteracted) {
         hasInteracted = true;
-        document.querySelector(".orbit-hint")?.classList.add("is-interacted");
+        zoneEl?.setAttribute("data-interacted", "true");
       }
     }
 
@@ -474,7 +482,46 @@ export function AuroraArtifactScene() {
       updateZoneCache();
     }
 
+    function applyThemeMaterials() {
+      const isLight = document.documentElement.dataset.theme === "light";
+      // Adapt Liquid Glass tint & Obsidian Chrome depth for Northern Lights (Obsidian) vs Mesh Sunset (Daylight)
+      if (isLight) {
+        glassMat.color.setHex(0xfff6ee);
+        glassMat.attenuationColor.setHex(0xc2785c);
+        glassMat.transmission = 0.86;
+        glassMat.envMapIntensity = 1.5;
+        metalMat.color.setHex(0x2a2433);
+        metalMat.metalness = 0.86;
+        hemi.intensity = 1.55;
+        pMat.color.setHex(0xb45309);
+        pMat.opacity = 0.14;
+        ringMat.blending = THREE.NormalBlending;
+      } else {
+        glassMat.color.setHex(0xd8f3ff);
+        glassMat.attenuationColor.setHex(0x164e63);
+        glassMat.transmission = 0.9;
+        glassMat.envMapIntensity = 1.9;
+        metalMat.color.setHex(0x0d1b26);
+        metalMat.metalness = 0.92;
+        hemi.intensity = 1.15;
+        pMat.color.setHex(0x7dd3fc);
+        pMat.opacity = 0.22;
+        ringMat.blending = THREE.AdditiveBlending;
+      }
+      coreUniforms.uTheme.value = isLight ? 1 : 0;
+      ringUniforms.uTheme.value = isLight ? 1 : 0;
+    }
+
     const orbitZone = getOrbitZone();
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            updateZoneCache();
+            readScrollProgress();
+          })
+        : null;
+    resizeObserver?.observe(document.body);
+
     orbitZone?.addEventListener("pointerdown", onZonePointerDown);
     window.addEventListener("pointermove", onWindowPointerMove, { passive: true });
     window.addEventListener("pointerup", onWindowPointerUp);
@@ -482,47 +529,25 @@ export function AuroraArtifactScene() {
     window.addEventListener("scroll", readScrollProgress, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("portfolio-accent-shift", onAccentShift);
+    applyThemeMaterials();
+    updateZoneCache();
     readScrollProgress();
 
     function applyFrame(elapsed: number, p: number) {
-      const isLight = document.documentElement.dataset.theme === "light";
       const vw = window.innerWidth;
+      const vh = Math.max(1, window.innerHeight);
       const isNarrow = vw < 980;
       const halfH = Math.tan(THREE.MathUtils.degToRad(17)) * camera.position.z;
       const halfW = halfH * camera.aspect;
 
-      // Adapt Liquid Glass tint & attenuation cleanly for Obsidian vs Daylight
-      if (isLight) {
-        glassMat.color.setHex(0xeaf6ff);
-        glassMat.attenuationColor.setHex(0x0369a1);
-        glassMat.transmission = 0.86;
-        glassMat.envMapIntensity = 1.45;
-        metalMat.color.setHex(0x475569);
-        hemi.intensity = 1.5;
-        pMat.color.setHex(0x0284c7);
-        pMat.opacity = 0.16;
-        ringMat.blending = THREE.NormalBlending;
-      } else {
-        glassMat.color.setHex(0xd4f1ff);
-        glassMat.attenuationColor.setHex(0x0c4a6e);
-        glassMat.transmission = 0.92;
-        glassMat.envMapIntensity = 1.85;
-        metalMat.color.setHex(0x283548);
-        hemi.intensity = 1.15;
-        pMat.color.setHex(0x99f6e4);
-        pMat.opacity = 0.28;
-        ringMat.blending = THREE.AdditiveBlending;
-      }
-
       coreUniforms.uTime.value = elapsed;
       coreUniforms.uScroll.value = p;
-      coreUniforms.uTheme.value = isLight ? 1 : 0;
       ringUniforms.uTime.value = elapsed;
       ringUniforms.uScroll.value = p;
-      ringUniforms.uTheme.value = isLight ? 1 : 0;
 
       // Scrub the Blender-exported explosion animation directly from scroll progress
-      if (mixer && explodeAction) {
+      if (mixer && explodeAction && (lastMixerScroll < 0 || Math.abs(p - lastMixerScroll) >= 0.0002)) {
+        lastMixerScroll = p;
         const animTime = THREE.MathUtils.clamp(p, 0, 1) * (clipDuration - 0.001);
         explodeAction.time = animTime;
         mixer.update(0);
@@ -536,16 +561,17 @@ export function AuroraArtifactScene() {
       mintRim.intensity = 2.1 + emeraldWeight * 1.1;
       amberRim.intensity = 1.75 + amberWeight * 1.8;
 
-      // Position & scale inside .hero-orbit-zone using cached rect
+      // Position & scale inside .hero-orbit-zone using document-relative cached coordinates
       let heroX = halfW * 0.48;
       let heroY = halfH * 0.22;
       let heroScale = isNarrow ? 0.62 : 0.86;
 
-      if (cachedZoneRect) {
-        heroX = cachedZoneRect.cx * halfW;
-        heroY = cachedZoneRect.cy * halfH;
-        const targetWorldH = (cachedZoneRect.h / Math.max(1, window.innerHeight)) * (halfH * 2);
-        heroScale = THREE.MathUtils.clamp(targetWorldH / 3.55, 0.48, 0.76);
+      if (cachedZone) {
+        const viewCy = -(((cachedZone.docTop - window.scrollY) / vh) * 2 - 1);
+        heroX = cachedZone.cx * halfW;
+        heroY = viewCy * halfH;
+        const targetWorldH = (cachedZone.h / vh) * (halfH * 2);
+        heroScale = THREE.MathUtils.clamp(targetWorldH / 3.9, 0.44, 0.68);
       }
 
       const heroFade = THREE.MathUtils.smoothstep(p, 0, 0.22);
@@ -559,10 +585,17 @@ export function AuroraArtifactScene() {
       const driftZ = THREE.MathUtils.lerp(0, -1.8, heroFade);
       const driftScale = isNarrow ? 0.48 : 0.66;
 
-      const stageOpacity =
-        THREE.MathUtils.lerp(1.0, 0.16, heroFade) + footerBloom * 0.36;
-      if (container && container.parentElement) {
-        container.parentElement.style.opacity = Math.min(1, stageOpacity).toFixed(3);
+      const stageOpacity = Math.min(
+        1,
+        THREE.MathUtils.lerp(1.0, 0.16, heroFade) + footerBloom * 0.36,
+      );
+      if (
+        container &&
+        container.parentElement &&
+        Math.abs(stageOpacity - lastStageOpacity) > 0.002
+      ) {
+        lastStageOpacity = stageOpacity;
+        container.parentElement.style.opacity = stageOpacity.toFixed(3);
       }
 
       const tx = THREE.MathUtils.lerp(heroX, driftX, heroFade);
@@ -593,30 +626,49 @@ export function AuroraArtifactScene() {
     }
 
     function onThemeChange() {
-      if (reducedMotion) {
-        applyFrame(0, 0);
+      applyThemeMaterials();
+      if (reducedMotion || isPageHidden) {
+        applyFrame(0, targetScroll);
         renderer.render(scene, camera);
       }
     }
     window.addEventListener("portfolio-theme-change", onThemeChange);
 
+    const tick = () => {
+      if (disposed || isPageHidden) {
+        rafId = 0;
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+      const elapsed = (performance.now() - startMs) / 1000;
+      smoothScroll += (targetScroll - smoothScroll) * 0.085;
+      applyFrame(elapsed, smoothScroll);
+      renderer.render(scene, camera);
+    };
+
+    function onVisibilityChange() {
+      isPageHidden = document.hidden;
+      if (isPageHidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!isPageHidden && !reducedMotion && !rafId && !disposed) {
+        tick();
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     if (reducedMotion) {
       applyFrame(0, 0);
       renderer.render(scene, camera);
-    } else {
-      const tick = () => {
-        rafId = window.requestAnimationFrame(tick);
-        const elapsed = (performance.now() - startMs) / 1000;
-        smoothScroll += (targetScroll - smoothScroll) * 0.085;
-        applyFrame(elapsed, smoothScroll);
-        renderer.render(scene, camera);
-      };
+    } else if (!isPageHidden) {
       tick();
     }
 
     return () => {
       disposed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       mixer?.stopAllAction();
       orbitZone?.removeEventListener("pointerdown", onZonePointerDown);
       window.removeEventListener("pointermove", onWindowPointerMove);

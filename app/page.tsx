@@ -1,6 +1,7 @@
 import { AuroraArtifactScene } from "../components/AuroraArtifactScene";
 import { CareerTimeline } from "../components/CareerTimeline";
 import { CopyEmailButton } from "../components/CopyEmailButton";
+import { LiquidGlassDefs } from "../components/LiquidGlassDefs";
 import { MotionProvider } from "../components/MotionProvider";
 import { PointerAura } from "../components/PointerAura";
 import { ScrollReveal } from "../components/ScrollReveal";
@@ -19,6 +20,7 @@ import {
 export default function Home() {
   return (
     <MotionProvider>
+      <LiquidGlassDefs />
       <div className="aurora-backdrop" aria-hidden="true" />
       <ScrollReveal />
       <AuroraArtifactScene />
@@ -27,20 +29,11 @@ export default function Home() {
         Skip to main content
       </a>
 
-      <SiteNav
-        name={profile.name}
-        handle={profile.handle}
-        resumeUrl={profile.resumeUrl}
-      />
+      <SiteNav name={profile.name} resumeUrl={profile.resumeUrl} />
 
       <main id="main-content" className="page-shell">
         <section id="top" className="hero-grid" aria-labelledby="hero-title">
           <div className="hero-main">
-            <div className="status-pill">
-              <span className="status-pill-dot" aria-hidden="true" />
-              <span>{profile.location} · 7+ Yrs Production</span>
-            </div>
-
             <h1 id="hero-title">{profile.headline}</h1>
             <p className="hero-role">{profile.role}</p>
 
@@ -138,6 +131,8 @@ export default function Home() {
                   <path d="M7 7h10v10" />
                 </svg>
               </a>
+              <span className="hero-meta-divider" aria-hidden="true" />
+              <span className="hero-location">{profile.location}</span>
             </div>
           </div>
 
@@ -145,24 +140,7 @@ export default function Home() {
             <div
               className="hero-orbit-zone"
               aria-label="Interactive 3D iridescent glass artifact. Drag to rotate 360 degrees."
-            >
-              <span className="orbit-hint" aria-hidden="true">
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                  <path d="M21 3v5h-5" />
-                </svg>
-                <span>Drag to rotate · 360°</span>
-              </span>
-            </div>
+            />
 
             <aside
               className="glass-card now-card"

@@ -12,11 +12,9 @@ const NAV_ITEMS = [
 
 export function SiteNav({
   name,
-  handle,
   resumeUrl,
 }: {
   name: string;
-  handle: string;
   resumeUrl: string;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -53,8 +51,7 @@ export function SiteNav({
       <div className="nav-inner">
         <a className="brand" href="#top" aria-label={`${name}, home`}>
           <span className="brand-mark" aria-hidden="true" />
-          <span>khalili.</span>
-          <span className="brand-handle">{handle}</span>
+          <span>Khalili Kamal</span>
         </a>
 
         <nav className="site-nav" aria-label="Primary navigation">

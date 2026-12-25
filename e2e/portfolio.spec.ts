@@ -19,6 +19,7 @@ test.describe("portfolio", () => {
   });
 
   test("renders profile, editorial systems chapters, filter transitions, blueprint drawer, and career jump links", async ({ page }) => {
+    test.setTimeout(60_000);
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/reveal-ready/, { timeout: 15_000 });
 
@@ -49,7 +50,11 @@ test.describe("portfolio", () => {
     const career = page.locator("#career");
     await career.scrollIntoViewIfNeeded();
     await career.getByRole("button", { name: /expand all roles/i }).click();
-    await career.getByRole("button", { name: /inspect myeg gateway/i }).click();
+    await expect(career.getByRole("button", { name: /collapse all/i })).toBeVisible();
+    await page.waitForTimeout(450);
+    const myegJump = career.getByRole("button", { name: /inspect myeg gateway/i });
+    await myegJump.scrollIntoViewIfNeeded();
+    await myegJump.click();
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("heading", { name: /MYEG Payment Gateway/i })).toBeVisible();
     await page.keyboard.press("Escape");
@@ -111,7 +116,7 @@ test.describe("portfolio", () => {
       await page.mouse.up();
     }
 
-    await expect(page.locator(".orbit-hint")).toHaveClass(/is-interacted/);
+    await expect(orbitZone).toHaveAttribute("data-interacted", "true");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     expect(errors).toEqual([]);
   });

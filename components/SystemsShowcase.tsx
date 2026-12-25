@@ -9,7 +9,7 @@ import {
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { SelectedProject, SystemCategory } from "../content/portfolio";
-import { ArchitectureSchematic } from "./ArchitectureSchematic";
+import { ArchitectureFlow } from "./ArchitectureFlow";
 
 type FilterValue = "all" | SystemCategory;
 
@@ -95,7 +95,7 @@ function SystemChapter({
         className="chapter-visual"
         style={{ y: visualY, scale: visualScale }}
       >
-        <ArchitectureSchematic
+        <ArchitectureFlow
           projectId={project.id}
           accent={project.accent}
           variant="chapter"
@@ -315,91 +315,102 @@ export function SystemsShowcase({ projects }: { projects: SelectedProject[] }) {
                   aria-labelledby="drawer-project-title"
                   className="drawer-panel"
                   data-accent={selected.accent}
-                  initial={{ opacity: 0, x: 56 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 56 }}
-                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, x: 44, scale: 0.94, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, x: 36, scale: 0.95, filter: "blur(8px)" }}
+                  transition={{ type: "spring", stiffness: 320, damping: 30, mass: 0.9 }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="drawer-header">
-                    <div>
-                      <div className="drawer-meta">
-                        <span className="drawer-counter">
-                          {selected.index} / {String(projects.length).padStart(2, "0")}
-                        </span>
-                        <span>
-                          {selected.employer} · {selected.period}
-                        </span>
-                        <span className={`badge badge-${selected.accent}`}>
-                          {selected.badge}
-                        </span>
-                      </div>
-                      <h3 id="drawer-project-title" className="drawer-title">
-                        {selected.title}
-                      </h3>
-                    </div>
-
-                    <button
-                      ref={closeBtnRef}
-                      type="button"
-                      className="drawer-close"
-                      aria-label="Close architecture drawer"
-                      onClick={closeDrawer}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={selected.id}
+                      className="drawer-content-flow"
+                      initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M18 6 6 18" />
-                        <path d="m6 6 12 12" />
-                      </svg>
-                    </button>
-                  </div>
+                      <div className="drawer-header">
+                        <div>
+                          <div className="drawer-meta">
+                            <span className="drawer-counter">
+                              {selected.index} / {String(projects.length).padStart(2, "0")}
+                            </span>
+                            <span>
+                              {selected.employer} · {selected.period}
+                            </span>
+                            <span className={`badge badge-${selected.accent}`}>
+                              {selected.badge}
+                            </span>
+                          </div>
+                          <h3 id="drawer-project-title" className="drawer-title">
+                            {selected.title}
+                          </h3>
+                        </div>
 
-                  <ArchitectureSchematic
-                    projectId={selected.id}
-                    accent={selected.accent}
-                    variant="drawer"
-                  />
+                        <button
+                          ref={closeBtnRef}
+                          type="button"
+                          className="drawer-close"
+                          aria-label="Close architecture drawer"
+                          onClick={closeDrawer}
+                        >
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                          </svg>
+                        </button>
+                      </div>
 
-                  <div className="drawer-section">
-                    <span className="drawer-label">Role &amp; Scope</span>
-                    <p className="drawer-role">{selected.role}</p>
-                  </div>
+                      <ArchitectureFlow
+                        projectId={selected.id}
+                        accent={selected.accent}
+                        variant="drawer"
+                      />
 
-                  <div className="drawer-section">
-                    <span className="drawer-label">Engineering Architecture</span>
-                    <ul className="drawer-list">
-                      {selected.architecture.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
+                      <div className="drawer-section">
+                        <span className="drawer-label">Role &amp; Scope</span>
+                        <p className="drawer-role">{selected.role}</p>
+                      </div>
 
-                  <div className="drawer-section">
-                    <span className="drawer-label">Key Design Decisions</span>
-                    <ul className="drawer-list">
-                      {selected.decisions.map((decision) => (
-                        <li key={decision}>{decision}</li>
-                      ))}
-                    </ul>
-                  </div>
+                      <div className="drawer-section">
+                        <span className="drawer-label">Engineering Architecture</span>
+                        <ul className="drawer-list">
+                          {selected.architecture.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      </div>
 
-                  <div className="drawer-section">
-                    <span className="drawer-label">Production Stack</span>
-                    <ul className="pill-list" aria-label={`${selected.title} production stack`}>
-                      {selected.technologies.map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                  </div>
+                      <div className="drawer-section">
+                        <span className="drawer-label">Key Design Decisions</span>
+                        <ul className="drawer-list">
+                          {selected.decisions.map((decision) => (
+                            <li key={decision}>{decision}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="drawer-section">
+                        <span className="drawer-label">Production Stack</span>
+                        <ul className="pill-list" aria-label={`${selected.title} production stack`}>
+                          {selected.technologies.map((tech) => (
+                            <li key={tech}>{tech}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
 
                   <div className="drawer-nav-footer">
                     <button

@@ -146,9 +146,11 @@ export function CareerTimeline({
                         <span className="timeline-trigger-right">
                           <span className="timeline-period">{entry.period}</span>
                           <motion.span
-                            className="timeline-chevron"
+                            className={`timeline-chevron ${isOpen ? "is-open" : ""}`}
                             animate={{ rotate: isOpen ? 45 : 0 }}
-                            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                            whileHover={{ scale: 1.09 }}
+                            whileTap={{ scale: 0.9 }}
+                            transition={{ type: "spring", stiffness: 420, damping: 24 }}
                             aria-hidden="true"
                           >
                             <svg
@@ -175,9 +177,15 @@ export function CareerTimeline({
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                            transition={{ type: "spring", stiffness: 280, damping: 32, mass: 0.85 }}
                           >
-                            <div className="timeline-content-inner">
+                            <motion.div
+                              className="timeline-content-inner"
+                              initial={{ opacity: 0, y: -8, filter: "blur(6px)" }}
+                              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                              exit={{ opacity: 0, y: -4, filter: "blur(4px)" }}
+                              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                            >
                               <p>{entry.summary}</p>
                               {entry.linkedProjects && entry.linkedProjects.length > 0 ? (
                                 <div className="timeline-jumps">
@@ -207,7 +215,7 @@ export function CareerTimeline({
                                   ))}
                                 </div>
                               ) : null}
-                            </div>
+                            </motion.div>
                           </motion.div>
                         ) : null}
                       </AnimatePresence>
