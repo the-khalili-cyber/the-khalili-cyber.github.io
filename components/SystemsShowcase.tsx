@@ -28,7 +28,6 @@ function SystemChapter({
     offset: ["start end", "end start"],
   });
 
-  const numY = useTransform(scrollYProgress, [0, 1], [34, -34]);
   const visualY = useTransform(scrollYProgress, [0, 1], [24, -24]);
   const visualScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.96, 1.0, 0.98]);
 
@@ -46,21 +45,12 @@ function SystemChapter({
     >
       <div className="chapter-copy">
         <div className="chapter-top">
-          <motion.span
-            className="chapter-index"
-            style={{ y: numY }}
-            aria-hidden="true"
-          >
-            {project.index}
-          </motion.span>
-          <div className="chapter-meta">
-            <span>
-              {project.employer} · {project.period}
-            </span>
-            <span className={`badge badge-${project.accent}`}>
-              {project.badge}
-            </span>
-          </div>
+          <span className="chapter-meta">
+            {project.employer} · {project.period}
+          </span>
+          <span className={`badge badge-${project.accent}`}>
+            {project.badge}
+          </span>
         </div>
 
         <h3 className="chapter-title">{project.title}</h3>

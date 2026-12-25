@@ -13,7 +13,7 @@ function Packet({
   color,
   duration = 2.6,
   delay = 0,
-  radius = 3.2,
+  radius = 3.4,
 }: {
   d: string;
   color: string;
@@ -71,7 +71,7 @@ function NodeBox({
       />
       <text
         x={x + w / 2}
-        y={sub ? y + h / 2 - 4 : y + h / 2 + 4}
+        y={sub ? y + h / 2 - 4 : y + h / 2 + 4.5}
         textAnchor="middle"
         className="sch-label"
         fill={highlight ? "var(--ink)" : "var(--ink-secondary)"}
@@ -81,7 +81,7 @@ function NodeBox({
       {sub ? (
         <text
           x={x + w / 2}
-          y={y + h / 2 + 11}
+          y={y + h / 2 + 12}
           textAnchor="middle"
           className="sch-sub"
           fill="var(--subtle)"
@@ -94,15 +94,15 @@ function NodeBox({
 }
 
 function CamsSchematic({ accentVar }: { accentVar: string }) {
-  const p1 = "M 110 74 C 155 74, 155 128, 198 128";
-  const p2 = "M 110 128 L 198 128";
-  const p3 = "M 110 182 C 155 182, 155 128, 198 128";
-  const p4 = "M 326 112 C 368 112, 368 78, 404 78";
-  const p5 = "M 326 144 C 368 144, 368 178, 404 178";
+  const p1 = "M 136 68 C 185 68, 185 136, 234 136";
+  const p2 = "M 136 136 L 234 136";
+  const p3 = "M 136 204 C 185 204, 185 136, 234 136";
+  const p4 = "M 394 120 C 429 120, 429 82, 464 82";
+  const p5 = "M 394 152 C 429 152, 429 190, 464 190";
 
   return (
     <svg
-      viewBox="0 0 540 256"
+      viewBox="0 0 640 272"
       className="schematic-svg"
       role="img"
       aria-label="CAMS real-time WebSocket, FastAPI core, AutoCount sync, and Razorpay Curlec architecture diagram"
@@ -123,36 +123,36 @@ function CamsSchematic({ accentVar }: { accentVar: string }) {
         <Packet d={p5} color="var(--amber)" duration={2.3} delay={0.9} />
       </g>
 
-      <NodeBox x={20} y={54} w={90} h={40} label="Sales" sub="Live WS" accentVar={accentVar} />
-      <NodeBox x={20} y={108} w={90} h={40} label="Admin" sub="Live WS" accentVar={accentVar} />
-      <NodeBox x={20} y={162} w={90} h={40} label="Ops" sub="Live WS" accentVar={accentVar} />
+      <NodeBox x={20} y={46} w={116} h={44} label="Sales" sub="Live WS" accentVar={accentVar} />
+      <NodeBox x={20} y={114} w={116} h={44} label="Admin" sub="Live WS" accentVar={accentVar} />
+      <NodeBox x={20} y={182} w={116} h={44} label="Ops" sub="Live WS" accentVar={accentVar} />
 
       <NodeBox
-        x={198}
-        y={88}
-        w={128}
-        h={80}
+        x={234}
+        y={92}
+        w={160}
+        h={88}
         label="FastAPI Core"
         sub="Postgres · Azure"
         highlight
         accentVar={accentVar}
       />
 
-      <NodeBox x={404} y={54} w={116} h={48} label="AutoCount" sub="Cloud → On-prem" accentVar={accentVar} />
-      <NodeBox x={404} y={154} w={116} h={48} label="Curlec" sub="Webhooks" accentVar={accentVar} />
+      <NodeBox x={464} y={56} w={156} h={52} label="AutoCount" sub="Cloud → On-prem" accentVar={accentVar} />
+      <NodeBox x={464} y={164} w={156} h={52} label="Curlec" sub="Webhooks" accentVar={accentVar} />
     </svg>
   );
 }
 
 function IcsSchematic({ accentVar }: { accentVar: string }) {
-  const p1 = "M 118 128 L 164 128";
-  const p2 = "M 278 106 C 322 106, 326 60, 368 60";
-  const p3 = "M 278 128 L 368 128";
-  const p4 = "M 278 150 C 322 150, 326 196, 368 196";
+  const p1 = "M 136 136 L 196 136";
+  const p2 = "M 360 112 C 394 112, 394 60, 428 60";
+  const p3 = "M 360 136 L 428 136";
+  const p4 = "M 360 160 C 394 160, 394 212, 428 212";
 
   return (
     <svg
-      viewBox="0 0 540 256"
+      viewBox="0 0 640 272"
       className="schematic-svg"
       role="img"
       aria-label="ICS Entra ID SSO, RBAC policy gate, MCP AI knowledge chat, audit trail, and QR PWA architecture diagram"
@@ -171,34 +171,34 @@ function IcsSchematic({ accentVar }: { accentVar: string }) {
         <Packet d={p4} color="var(--amber)" duration={2.6} delay={1.3} />
       </g>
 
-      <NodeBox x={18} y={100} w={100} h={56} label="Entra ID" sub="SSO Gate" accentVar={accentVar} />
+      <NodeBox x={20} y={106} w={116} h={60} label="Entra ID" sub="SSO Gate" accentVar={accentVar} />
       <NodeBox
-        x={164}
-        y={86}
-        w={114}
-        h={84}
+        x={196}
+        y={92}
+        w={164}
+        h={88}
         label="RBAC Core"
         sub="Bicep · Cloud Run"
         highlight
         accentVar={accentVar}
       />
 
-      <NodeBox x={368} y={36} w={152} h={48} label="MCP AI Chat" sub="Scoped SOP retrieval" accentVar={accentVar} />
-      <NodeBox x={368} y={104} w={152} h={48} label="Audit + Backup" sub="NPRA / MOH · Supabase" accentVar={accentVar} />
-      <NodeBox x={368} y={172} w={152} h={48} label="Visitor PWA" sub="QR / Barcode offline" accentVar={accentVar} />
+      <NodeBox x={428} y={34} w={192} h={52} label="MCP AI Chat" sub="Scoped SOP retrieval" accentVar={accentVar} />
+      <NodeBox x={428} y={110} w={192} h={52} label="Audit + Backup" sub="NPRA / MOH · Supabase" accentVar={accentVar} />
+      <NodeBox x={428} y={186} w={192} h={52} label="Visitor PWA" sub="QR / Barcode offline" accentVar={accentVar} />
     </svg>
   );
 }
 
 function IqiSchematic({ accentVar }: { accentVar: string }) {
-  const p1 = "M 122 68 C 166 68, 166 106, 206 106";
-  const p2 = "M 122 140 C 166 140, 166 106, 206 106";
-  const p3 = "M 326 106 L 382 106";
-  const p4 = "M 326 196 L 382 196";
+  const p1 = "M 152 64 C 188 64, 188 108, 224 108";
+  const p2 = "M 152 140 C 188 140, 188 108, 224 108";
+  const p3 = "M 384 108 L 452 108";
+  const p4 = "M 384 210 L 452 210";
 
   return (
     <svg
-      viewBox="0 0 540 256"
+      viewBox="0 0 640 272"
       className="schematic-svg"
       role="img"
       aria-label="IQI Global multimodal AI inventory extraction, Stripe settlement, and Corcel query efficiency optimization diagram"
@@ -217,73 +217,72 @@ function IqiSchematic({ accentVar }: { accentVar: string }) {
         <Packet d={p4} color={accentVar} duration={2.2} delay={0.4} />
       </g>
 
-      <NodeBox x={20} y={46} w={102} h={44} label="Image In" sub="Field photos" accentVar={accentVar} />
-      <NodeBox x={20} y={118} w={102} h={44} label="Voice In" sub="Audio capture" accentVar={accentVar} />
+      <NodeBox x={20} y={40} w={132} h={48} label="Image In" sub="Field photos" accentVar={accentVar} />
+      <NodeBox x={20} y={116} w={132} h={48} label="Voice In" sub="Audio capture" accentVar={accentVar} />
 
       <NodeBox
-        x={206}
+        x={224}
         y={72}
-        w={120}
-        h={68}
+        w={160}
+        h={72}
         label="AWS Lambda"
         sub="LLM extraction"
         highlight
         accentVar={accentVar}
       />
-      <NodeBox x={382} y={82} w={138} h={48} label="Structured DB" sub="Filament · IVM" accentVar={accentVar} />
+      <NodeBox x={452} y={82} w={168} h={52} label="Structured DB" sub="Filament · IVM" accentVar={accentVar} />
 
-      {/* Bottom isolated lane: Query efficiency meter + Stripe */}
       <g>
         <rect
           x={20}
-          y={174}
-          width={306}
-          height={44}
+          y={184}
+          width={364}
+          height={52}
           rx={10}
           fill="var(--sch-node-bg)"
           stroke="var(--sch-node-border)"
         />
-        <text x={36} y={193} className="sch-label" fill="var(--ink-secondary)">
+        <text x={36} y={205} className="sch-label" fill="var(--ink-secondary)">
           Corcel / WP Query Efficiency
         </text>
-        <rect x={36} y={201} width={210} height={5} rx={3} fill="var(--sch-wire)" />
+        <rect x={36} y={216} width={250} height={6} rx={3} fill="var(--sch-wire)" />
         <motion.rect
           x={36}
-          y={201}
-          height={5}
+          y={216}
+          height={6}
           rx={3}
           fill={accentVar}
-          initial={{ width: 92 }}
-          whileInView={{ width: 178 }}
+          initial={{ width: 108 }}
+          whileInView={{ width: 210 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
         />
-        <text x={294} y={206} textAnchor="end" className="sch-sub" fill={accentVar}>
+        <text x={368} y={222} textAnchor="end" className="sch-sub" fill={accentVar}>
           +50%
         </text>
       </g>
-      <NodeBox x={382} y={172} w={138} h={48} label="Stripe Events" sub="Isolated ledger" accentVar={accentVar} />
+      <NodeBox x={452} y={184} w={168} h={52} label="Stripe Events" sub="Isolated ledger" accentVar={accentVar} />
     </svg>
   );
 }
 
 function MyegSchematic({ accentVar }: { accentVar: string }) {
   const rails = [
-    { y: 46, name: "RHB / Maybank" },
-    { y: 98, name: "CardBiz / Atome" },
-    { y: 150, name: "Ksher / CCS" },
-    { y: 202, name: "MyDC Crypto" },
+    { y: 36, name: "RHB / Maybank" },
+    { y: 90, name: "CardBiz / Atome" },
+    { y: 144, name: "Ksher / CCS" },
+    { y: 198, name: "MyDC Crypto" },
   ];
 
   const fanPaths = rails.map(
-    (r) => `M 142 ${r.y + 18} C 188 ${r.y + 18}, 188 128, 224 128`,
+    (r) => `M 172 ${r.y + 19} C 208 ${r.y + 19}, 208 136, 244 136`,
   );
-  const outA = "M 346 112 C 378 112, 378 78, 408 78";
-  const outB = "M 346 144 C 378 144, 378 178, 408 178";
+  const outA = "M 400 118 C 434 118, 434 82, 468 82";
+  const outB = "M 400 154 C 434 154, 434 190, 468 190";
 
   return (
     <svg
-      viewBox="0 0 540 256"
+      viewBox="0 0 640 272"
       className="schematic-svg"
       role="img"
       aria-label="MYEG multi-acquirer payment gateway adapter layer and Ministry of Health MySafeTravel Socket.IO architecture diagram"
@@ -311,22 +310,22 @@ function MyegSchematic({ accentVar }: { accentVar: string }) {
       </g>
 
       {rails.map((r) => (
-        <NodeBox key={r.name} x={18} y={r.y} w={124} h={36} label={r.name} accentVar={accentVar} />
+        <NodeBox key={r.name} x={20} y={r.y} w={152} h={38} label={r.name} accentVar={accentVar} />
       ))}
 
       <NodeBox
-        x={224}
-        y={86}
-        w={122}
-        h={84}
+        x={244}
+        y={92}
+        w={156}
+        h={88}
         label="Adapter Hub"
         sub="Idempotent API"
         highlight
         accentVar={accentVar}
       />
 
-      <NodeBox x={408} y={54} w={114} h={48} label="Settlement" sub="Audit & retries" accentVar={accentVar} />
-      <NodeBox x={408} y={154} w={114} h={48} label="MoH Live" sub="SafeTravel · WS" accentVar={accentVar} />
+      <NodeBox x={468} y={56} w={152} h={52} label="Settlement" sub="Audit & retries" accentVar={accentVar} />
+      <NodeBox x={468} y={164} w={152} h={52} label="MoH Live" sub="SafeTravel · WS" accentVar={accentVar} />
     </svg>
   );
 }
