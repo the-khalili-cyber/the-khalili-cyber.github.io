@@ -7,6 +7,7 @@ import {
   useSpring,
 } from "motion/react";
 import { useRef, useState } from "react";
+import { TimelineRocket } from "./TimelineRocket";
 import type {
   CredentialItem,
   ExperienceEntry,
@@ -82,11 +83,14 @@ export function CareerTimeline({
       </div>
 
       <div ref={timelineRef} className="timeline-root">
-        <div className="timeline-spine-track" aria-hidden="true">
-          <motion.div
-            className="timeline-spine-fill"
-            style={{ scaleY: spineScale }}
-          />
+        <div className="timeline-spine-wrap" aria-hidden="true">
+          <div className="timeline-spine-track">
+            <motion.div
+              className="timeline-spine-fill"
+              style={{ scaleY: spineScale }}
+            />
+          </div>
+          <TimelineRocket progress={spineScale} />
         </div>
 
         {ERA_ORDER.map((era) => {
